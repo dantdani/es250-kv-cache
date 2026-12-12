@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.pyc
+.venv*/
+.ipynb_checkpoints/
+
+# downloaded or regenerated inputs: corpora, checkpoints, tokenized streams
+data/
+third_party/
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.ckpt
+
+# raw run outputs (17 GB); only manifests are committed
+results/stream/**/*.npz
+results/stream/**/*.npy
+results/stream/**/progress.json
+results/stream/**/chunks/
+!results/stream/smol17b/generated/quant.npz
+results/pred/**/*.npz
+results/coders/*.npz
+results/coders_gpu/*.npz
+results/fpga_golden/metrics_*.npz
+results/fpga_golden/cache_dump_stats.npz
+results/logs/jobs/
+
+# regenerated figure folders
+results/figures_stream/
+results/figures_pred/
+results/estimator_validation/figures/
+paper/figures/*.png
+paper/tools/figs_out/
+
+# build products
+build/
+*.o
+*.vvp
+*.bit
+*.dcp
+*.jou
+*.xpr
+*.wdb
+.Xil/
+
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz
+
+# editors, operating system
+.DS_Store
+.vscode/
+.idea/
+*.swp

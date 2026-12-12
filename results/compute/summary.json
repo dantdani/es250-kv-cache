@@ -1,0 +1,35 @@
+{
+ "jobs_total": 159,
+ "finished": 159,
+ "failed": [],
+ "queue_counts": {
+  "done": 159
+ },
+ "queue_time_utc": "19:47:20",
+ "by_kind": {
+  "coders": {
+   "jobs": 12,
+   "seconds": 884.0632619857788,
+   "gpu_hours": 0.20627011905113857
+  },
+  "inj": {
+   "jobs": 8,
+   "seconds": 437.6318736076355,
+   "gpu_hours": 0.08473212480545045
+  },
+  "pred": {
+   "jobs": 43,
+   "seconds": 24671.335401296616,
+   "gpu_hours": 5.655840566853683
+  },
+  "stats": {
+   "jobs": 96,
+   "seconds": 33275.39010262489,
+   "gpu_hours": 6.177339023682808
+  }
+ },
+ "gpu_hours_used": 12.12418183439308,
+ "n_gpus": 4,
+ "last_finish_utc": "19:47:20",
+ "price_per_hour": null
+}

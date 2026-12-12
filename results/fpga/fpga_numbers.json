@@ -1,0 +1,1988 @@
+{
+ "generated": "2026-12-11",
+ "scope": "FPGA case study: llama2.c stories260K on an Opal Kelly XEM7310 (xc7a75t), accelerator repository commit 642fc49",
+ "paths": {
+  "ROOT": "repository root; bare paths are relative to it",
+  "ACCEL": "fpga/ (files of the original accelerator repository, commit 642fc49)",
+  "CLONE": "fpga/ (the same commit; holds the timing report)",
+  "COMPANION": "an independent earlier run of the same sweep; not in this repository"
+ },
+ "evidence_labels": {
+  "hardware measurement": "none: no board was attached; no entry carries this label",
+  "synthesis/implementation report": "read from the routed Vivado 2022.2 utilization / timing reports committed by the authors",
+  "software simulation (golden model)": "bit-exact C++ golden model of the accelerator (instrumented copy in fpga_golden/), compared with fp32 llama2.c",
+  "software simulation (fp32 model)": "fp32 PyTorch model (code/tinyllama.py) with the stated component quantized; not bit-exact with the hardware",
+  "stated in the original accelerator README, not reproduced": "README of the accelerator repository; no logs in the repository",
+  "analytical estimate": "arithmetic on the above (loop structure, block-RAM geometry, ratios); not synthesized, not measured",
+  "accelerator source code (exact count)": "format constants read from the HLS source and the weight converter"
+ },
+ "numbers": [
+  {
+   "id": "device",
+   "macro": "\\FpgaDevice",
+   "value": "xc7a75tfgg484-1",
+   "unit": "",
+   "evidence": "synthesis/implementation report",
+   "source": "ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:8",
+   "group": "resources and timing",
+   "tex": "xc7a75tfgg484-1",
+   "note": "Opal Kelly XEM7310-A75; design state Routed (line 10)"
+  },
+  {
+   "id": "luts",
+   "macro": "\\FpgaLuts",
+   "value": 40058,
+   "unit": "LUTs",
+   "evidence": "synthesis/implementation report",
+   "source": "ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:35",
+   "group": "resources and timing",
+   "tex": "40{,}058"
+  },
+  {
+   "id": "luts_available",
+   "macro": "\\FpgaLutsAvail",
+   "value": 47200,
+   "unit": "LUTs",
+   "evidence": "synthesis/implementation report",
+   "source": "ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:35",
+   "group": "resources and timing",
+   "tex": "47{,}200"
+  },
+  {
+   "id": "luts_pct",
+   "macro": "\\FpgaLutsPct",
+   "value": 84.87,
+   "unit": "%",
+   "evidence": "synthesis/implementation report",
+   "source": "ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:35",
+   "group": "resources and timing",
+   "tex": "84.9"
+  },
+  {
+   "id": "flip_flops",
+   "macro": "\\FpgaFfs",
+   "value": 41915,
+   "unit": "flip-flops",
+   "evidence": "synthesis/implementation report",
+   "source": "ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:40",
+   "group": "resources and timing",
+   "tex": "41{,}915"
+  },
+  {
+   "id": "flip_flops_pct",
+   "macro": "\\FpgaFfsPct",
+   "value": 44.4,
+   "unit": "%",
+   "evidence": "synthesis/implementation report",
+   "source": "ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:40",
+   "group": "resources and timing",
+   "tex": "44.4"
+  },
+  {
+   "id": "slices_pct",
+   "macro": "\\FpgaSlicesPct",
+   "value": 88.54,
+   "unit": "%",
+   "evidence": "synthesis/implementation report",
+   "source": "ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:74",
+   "group": "resources and timing",
+   "tex": "88.5",
+   "note": "14034 of 15850 slices"
+  },
+  {
+   "id": "bram_tiles",
+   "macro": "\\FpgaBramTiles",
+   "value": 82,
+   "unit": "block-RAM tiles (36 kb)",
+   "evidence": "synthesis/implementation report",
+   "source": "ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:106",
+   "group": "resources and timing",
+   "tex": "82"
+  },
+  {
+   "id": "bram_tiles_available",
+   "macro": "\\FpgaBramAvail",
+   "value": 105,
+   "unit": "block-RAM tiles",
+   "evidence": "synthesis/implementation report",
+   "source": "ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:106",
+   "group": "resources and timing",
+   "tex": "105"
+  },
+  {
+   "id": "bram_pct",
+   "macro": "\\FpgaBramPct",
+   "value": 78.1,
+   "unit": "%",
+   "evidence": "synthesis/implementation report",
+   "source": "ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:106",
+   "group": "resources and timing",
+   "tex": "78.1"
+  },
+  {
+   "id": "ramb36",
+   "macro": "\\FpgaRambThirtySix",
+   "value": 74,
+   "unit": "RAMB36E1",
+   "evidence": "synthesis/implementation report",
+   "source": "ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:107",
+   "group": "resources and timing",
+   "tex": "74"
+  },
+  {
+   "id": "ramb18",
+   "macro": "\\FpgaRambEighteen",
+   "value": 16,
+   "unit": "RAMB18E1",
+   "evidence": "synthesis/implementation report",
+   "source": "ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:109",
+   "group": "resources and timing",
+   "tex": "16"
+  },
+  {
+   "id": "dsp",
+   "macro": "\\FpgaDsp",
+   "value": 152,
+   "unit": "DSP48E1",
+   "evidence": "synthesis/implementation report",
+   "source": "ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:121",
+   "group": "resources and timing",
+   "tex": "152"
+  },
+  {
+   "id": "dsp_available",
+   "macro": "\\FpgaDspAvail",
+   "value": 180,
+   "unit": "DSP48E1",
+   "evidence": "synthesis/implementation report",
+   "source": "ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:121",
+   "group": "resources and timing",
+   "tex": "180"
+  },
+  {
+   "id": "dsp_pct",
+   "macro": "\\FpgaDspPct",
+   "value": 84.44,
+   "unit": "%",
+   "evidence": "synthesis/implementation report",
+   "source": "ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:121",
+   "group": "resources and timing",
+   "tex": "84.4"
+  },
+  {
+   "id": "kernel_clock_period_ns",
+   "macro": "\\FpgaClkPeriodNs",
+   "value": 7.5,
+   "unit": "ns",
+   "evidence": "synthesis/implementation report",
+   "source": "CLONE/xem7310/bitstreams/llama_xem7310_top.timing.rpt:156",
+   "group": "resources and timing",
+   "tex": "7.5",
+   "note": "clk_mmcm, the kernel clock"
+  },
+  {
+   "id": "kernel_clock_mhz",
+   "macro": "\\FpgaClkMhz",
+   "value": 133.333,
+   "unit": "MHz",
+   "evidence": "synthesis/implementation report",
+   "source": "CLONE/xem7310/bitstreams/llama_xem7310_top.timing.rpt:156",
+   "group": "resources and timing",
+   "tex": "133.33"
+  },
+  {
+   "id": "worst_setup_slack_ns",
+   "macro": "\\FpgaWnsNs",
+   "value": 0.046,
+   "unit": "ns",
+   "evidence": "synthesis/implementation report",
+   "source": "CLONE/xem7310/bitstreams/llama_xem7310_top.timing.rpt:171",
+   "group": "resources and timing",
+   "tex": "0.046",
+   "note": "WNS of clk_mmcm and of the whole design (line 139); TNS 0, all constraints met (line 142)"
+  },
+  {
+   "id": "worst_hold_slack_ns",
+   "macro": "\\FpgaWhsNs",
+   "value": 0.024,
+   "unit": "ns",
+   "evidence": "synthesis/implementation report",
+   "source": "CLONE/xem7310/bitstreams/llama_xem7310_top.timing.rpt:171",
+   "group": "resources and timing",
+   "tex": "0.024"
+  },
+  {
+   "id": "weight_bits_per_weight",
+   "macro": "\\FpgaWeightBits",
+   "value": 4.5,
+   "unit": "bits/weight",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/llama/fp4/convert.py:5-10",
+   "group": "storage",
+   "tex": "4.5",
+   "note": "FP4 E2M1 code (4 bits) + one 8-bit scale (4-bit mantissa, 4-bit exponent) per block of 16"
+  },
+  {
+   "id": "weight_compression_vs_fp32",
+   "macro": "\\FpgaWeightCompression",
+   "value": 7.111111111111111,
+   "unit": "x",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/llama/fp4/convert.py:5-10",
+   "group": "storage",
+   "tex": "7.11"
+  },
+  {
+   "id": "weight_rom_bits",
+   "macro": "\\FpgaRomBits",
+   "value": 1253376,
+   "unit": "bits",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/llama/fp4/convert.py:126,153-156",
+   "group": "storage",
+   "tex": "1{,}253{,}376",
+   "note": "2,176 words of 576 bits (two 288-bit chunks of 64 weights); CROMA_M, CROMB_M, CROMT bound to block RAM (llama_fp4.cpp:643-645)"
+  },
+  {
+   "id": "weight_rom_kilobytes",
+   "macro": "\\FpgaRomKb",
+   "value": 156.672,
+   "unit": "kB",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/llama/fp4/convert.py:126",
+   "group": "storage",
+   "tex": "156.7"
+  },
+  {
+   "id": "weight_slots_in_rom",
+   "macro": "\\FpgaRomWeightSlots",
+   "value": 278528,
+   "unit": "weights",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/llama/fp4/convert.py:99-126",
+   "group": "storage",
+   "tex": "278{,}528",
+   "note": "259,328 matrix weights of the checkpoint + 19,200 zero padding (hidden 172 -> 192)"
+  },
+  {
+   "id": "model_parameters",
+   "macro": "\\FpgaModelParams",
+   "value": 260032,
+   "unit": "parameters",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/llama/fp4/convert.py:45-57",
+   "group": "storage",
+   "tex": "260{,}032",
+   "note": "259,328 matrix weights + 704 RMSNorm gains; checkpoint file 1,056,540 bytes also holds 4,096 unused RoPE floats"
+  },
+  {
+   "id": "weight_rom_bits_per_model_parameter",
+   "macro": "\\FpgaRomBitsPerParam",
+   "value": 4.820083682008368,
+   "unit": "bits/parameter",
+   "evidence": "analytical estimate",
+   "source": "ACCEL/llama/fp4/convert.py:99-126",
+   "group": "storage",
+   "tex": "4.82",
+   "note": "ROM bits over checkpoint parameters, padding included"
+  },
+  {
+   "id": "weight_rom_compression_vs_fp32_checkpoint",
+   "macro": "\\FpgaRomCompression",
+   "value": 6.638888888888889,
+   "unit": "x",
+   "evidence": "analytical estimate",
+   "source": "ACCEL/llama/fp4/convert.py:99-126",
+   "group": "storage",
+   "tex": "6.64"
+  },
+  {
+   "id": "side_table_bits",
+   "macro": "\\FpgaSideTableBits",
+   "value": 81088,
+   "unit": "bits",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/llama/fp4/convert.py:157-165",
+   "group": "storage",
+   "tex": "81{,}088",
+   "note": "fp32 tensor scales BH (35) and CLS_BH, final gain GF (64), RoPE (2,048), 2^(i/256) table TF (256), C0, LOG2E; 16-bit table T16 (256). Placement (block RAM or LUT) not reported"
+  },
+  {
+   "id": "cache_payload_bits",
+   "macro": "\\FpgaCachePayloadBits",
+   "value": 8,
+   "unit": "bits/number",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:171-174,431-448",
+   "group": "storage",
+   "tex": "8"
+  },
+  {
+   "id": "cache_exponent_bits_per_group",
+   "macro": "\\FpgaCacheExpBits",
+   "value": 8,
+   "unit": "bits per 8 numbers",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:443-448",
+   "group": "storage",
+   "tex": "8",
+   "note": "one int8 power-of-two exponent per kv head (8 numbers), per layer, per position, separately for keys and values"
+  },
+  {
+   "id": "cache_bits_per_number",
+   "macro": "\\FpgaCacheBits",
+   "value": 9.0,
+   "unit": "bits/number",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:171-174",
+   "group": "storage",
+   "tex": "9"
+  },
+  {
+   "id": "cache_compression_vs_fp32",
+   "macro": "\\FpgaCacheCompression",
+   "value": 3.5555555555555554,
+   "unit": "x",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:171-174",
+   "group": "storage",
+   "tex": "3.56",
+   "note": "nominal 4x counts the payload only"
+  },
+  {
+   "id": "cache_compression_nominal",
+   "macro": "\\FpgaCacheCompressionNominal",
+   "value": 4.0,
+   "unit": "x",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:171-174",
+   "group": "storage",
+   "tex": "4"
+  },
+  {
+   "id": "cache_row_bits",
+   "macro": "\\FpgaCacheRowBits",
+   "value": 288,
+   "unit": "bits",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:171-174",
+   "group": "storage",
+   "tex": "288",
+   "note": "32 int8 + 4 int8 exponents; one row for keys, one for values, per layer and position"
+  },
+  {
+   "id": "cache_numbers_per_position",
+   "macro": "\\FpgaCacheNumbersPerPos",
+   "value": 320,
+   "unit": "numbers",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.h:10-13",
+   "group": "storage",
+   "tex": "320",
+   "note": "2 x 5 layers x 4 kv heads x 8"
+  },
+  {
+   "id": "cache_bits_per_position",
+   "macro": "\\FpgaCacheBitsPerPos",
+   "value": 2880,
+   "unit": "bits",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:171-174",
+   "group": "storage",
+   "tex": "2{,}880"
+  },
+  {
+   "id": "cache_bytes_per_position",
+   "macro": "\\FpgaCacheBytesPerPos",
+   "value": 360,
+   "unit": "bytes",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:171-174",
+   "group": "storage",
+   "tex": "360"
+  },
+  {
+   "id": "cache_positions_on_chip",
+   "macro": "\\FpgaCachePositions",
+   "value": 256,
+   "unit": "positions",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.h:16",
+   "group": "storage",
+   "tex": "256",
+   "note": "the checkpoint allows 512"
+  },
+  {
+   "id": "cache_bits_total",
+   "macro": "\\FpgaCacheBitsTotal",
+   "value": 737280,
+   "unit": "bits",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:171-174",
+   "group": "storage",
+   "tex": "737{,}280",
+   "note": "256 positions"
+  },
+  {
+   "id": "cache_bits_total_fp32",
+   "macro": "\\FpgaCacheBitsTotalFp",
+   "value": 2621440,
+   "unit": "bits",
+   "evidence": "analytical estimate",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.h:10-16",
+   "group": "storage",
+   "tex": "2{,}621{,}440",
+   "note": "the same cache in fp32"
+  },
+  {
+   "id": "token_id_bits_per_position",
+   "macro": "\\FpgaTokenIdBits",
+   "value": 9,
+   "unit": "bits",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.h:15",
+   "group": "storage",
+   "tex": "9"
+  },
+  {
+   "id": "cache_bram_tiles",
+   "macro": "\\FpgaCacheTiles",
+   "value": 24,
+   "unit": "block-RAM tiles",
+   "evidence": "analytical estimate",
+   "source": "results/fpga_hw/hardware.json:analytic.cache_tiles_built",
+   "group": "storage",
+   "tex": "24",
+   "note": "16 RAMB36 (layers 0-3, 1024 x 288) + 16 RAMB18 (layer 4, 256 x 288); inferred from array shapes, consistent with the 16 RAMB18 of the report; no hierarchical report exists"
+  },
+  {
+   "id": "cache_bram_bits_allocated",
+   "macro": "\\FpgaCacheBramBits",
+   "value": 884736,
+   "unit": "bits",
+   "evidence": "analytical estimate",
+   "source": "results/fpga_hw/hardware.json:analytic.cache_ramb36_built,cache_ramb18_built",
+   "group": "storage",
+   "tex": "884{,}736",
+   "note": "block-RAM capacity occupied by the 737,280 cache bits (the 256-deep layer-4 memories half-fill their RAMB18)"
+  },
+  {
+   "id": "cache_share_of_used_bram_pct",
+   "macro": "\\FpgaCacheBramSharePct",
+   "value": 29.268292682926827,
+   "unit": "%",
+   "evidence": "analytical estimate",
+   "source": "results/fpga_hw/hardware.json:analytic.cache_share_of_used_bram",
+   "group": "storage",
+   "tex": "29"
+  },
+  {
+   "id": "non_cache_bram_tiles",
+   "macro": "\\FpgaNonCacheTiles",
+   "value": 58,
+   "unit": "block-RAM tiles",
+   "evidence": "analytical estimate",
+   "source": "results/fpga_hw/hardware.json:analytic.non_cache_tiles",
+   "group": "storage",
+   "tex": "58",
+   "note": "weights ROM and everything else"
+  },
+  {
+   "id": "fp32_cache_bram_tiles",
+   "macro": "\\FpgaCacheTilesFp",
+   "value": 87,
+   "unit": "block-RAM tiles",
+   "evidence": "analytical estimate",
+   "source": "results/fpga_hw/hardware.json:formats[fp32].cache_tiles_256",
+   "group": "storage",
+   "tex": "87",
+   "note": "whole design 145 tiles > 105 available: does not fit"
+  },
+  {
+   "id": "fp16_cache_bram_tiles",
+   "macro": "\\FpgaCacheTilesHalf",
+   "value": 45,
+   "unit": "block-RAM tiles",
+   "evidence": "analytical estimate",
+   "source": "results/fpga_hw/hardware.json:formats[fp16].cache_tiles_256",
+   "group": "storage",
+   "tex": "45",
+   "note": "whole design 103 of 105 tiles"
+  },
+  {
+   "id": "positions_int8_in_free_bram",
+   "macro": "\\FpgaPositionsFreeBram",
+   "value": 601,
+   "unit": "positions",
+   "evidence": "analytical estimate",
+   "source": "results/fpga_hw/hardware.json:formats[int8 (built)].positions_in_all_free_bram",
+   "group": "storage",
+   "tex": "601",
+   "note": "int8 cache positions that fit if all block RAM not used by the rest of the design held cache"
+  },
+  {
+   "id": "cache_entropy_keys_bits",
+   "macro": "\\FpgaCacheEntropyKeys",
+   "value": 6.33976577066284,
+   "unit": "bits/number",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/cache_dump_stats.json:k.entropy_coded_bits_per_element",
+   "group": "storage",
+   "tex": "6.34",
+   "note": "per-channel code entropy + exponent entropy / 8; 384 natural-text sequences x 256 positions"
+  },
+  {
+   "id": "cache_entropy_values_bits",
+   "macro": "\\FpgaCacheEntropyValues",
+   "value": 7.5258153598637225,
+   "unit": "bits/number",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/cache_dump_stats.json:v.entropy_coded_bits_per_element",
+   "group": "storage",
+   "tex": "7.53"
+  },
+  {
+   "id": "cache_entropy_mean_bits",
+   "macro": "\\FpgaCacheEntropyMean",
+   "value": 6.932790565263281,
+   "unit": "bits/number",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/cache_dump_stats.json:k,v.entropy_coded_bits_per_element",
+   "group": "storage",
+   "tex": "6.93",
+   "note": "what an ideal per-channel entropy coder would store instead of 9"
+  },
+  {
+   "id": "cache_exponent_entropy_keys_bits",
+   "macro": "\\FpgaCacheExpEntropyKeys",
+   "value": 1.1492092963350968,
+   "unit": "bits per 8-bit exponent",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/cache_dump_stats.json:k.exponent_entropy_bits",
+   "group": "storage",
+   "tex": "1.15"
+  },
+  {
+   "id": "cache_exponent_entropy_values_bits",
+   "macro": "\\FpgaCacheExpEntropyValues",
+   "value": 1.2533595185110769,
+   "unit": "bits per 8-bit exponent",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/cache_dump_stats.json:v.exponent_entropy_bits",
+   "group": "storage",
+   "tex": "1.25"
+  },
+  {
+   "id": "cache_only_kl",
+   "macro": "\\FpgaKlCacheOnly",
+   "value": 0.006377744022756815,
+   "unit": "bits/token",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/fpga_golden/summary_natlong.json:summary.B_fp32_int8.kl",
+   "group": "predictive quality",
+   "tex": "0.00638",
+   "ci95": [
+    0.006191607099026442,
+    0.006571930833160877
+   ],
+   "note": "system B: fp32 weights and activations, int8 cache in the accelerator's format, kept quantized, current row included; natural text (TinyStories validation), 384 sequences x 255 scored positions, teacher forcing, against fp32 llama2.c"
+  },
+  {
+   "id": "cache_only_tv",
+   "macro": "\\FpgaTvCacheOnly",
+   "value": 0.025317372754216194,
+   "unit": "",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/fpga_golden/summary_natlong.json:summary.B_fp32_int8.tv",
+   "group": "predictive quality",
+   "tex": "0.025",
+   "ci95": [
+    0.025028089061379433,
+    0.025599278509616852
+   ]
+  },
+  {
+   "id": "cache_only_agree",
+   "macro": "\\FpgaAgreeCacheOnly",
+   "value": 96.74631953239441,
+   "unit": "%",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/fpga_golden/summary_natlong.json:summary.B_fp32_int8.agree",
+   "group": "predictive quality",
+   "tex": "96.7",
+   "ci95": [
+    96.62885665893555,
+    96.86581492424011
+   ]
+  },
+  {
+   "id": "weight_only_kl",
+   "macro": "\\FpgaKlWeightOnly",
+   "value": 0.24662727117538452,
+   "unit": "bits/token",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/fpga/decomp_natlong.json:vs_fp32_reference.W_fp4_weights_only.kl",
+   "group": "predictive quality",
+   "tex": "0.247",
+   "ci95": [
+    0.24311871826648712,
+    0.2503790557384491
+   ],
+   "note": "NEW RUN 2026-12-11 (results/fpga/decomp_eval.py): FP4 E2M1 weights from the authors' convert.py, fp32 activations, exact cache; same tokens"
+  },
+  {
+   "id": "weight_only_tv",
+   "macro": "\\FpgaTvWeightOnly",
+   "value": 0.18084508180618286,
+   "unit": "",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/fpga/decomp_natlong.json:vs_fp32_reference.W_fp4_weights_only.tv",
+   "group": "predictive quality",
+   "tex": "0.181",
+   "ci95": [
+    0.17939375340938568,
+    0.18221357464790344
+   ]
+  },
+  {
+   "id": "weight_only_agree",
+   "macro": "\\FpgaAgreeWeightOnly",
+   "value": 77.68076062202454,
+   "unit": "%",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/fpga/decomp_natlong.json:vs_fp32_reference.W_fp4_weights_only.agree",
+   "group": "predictive quality",
+   "tex": "77.7",
+   "ci95": [
+    77.36619114875793,
+    77.99330949783325
+   ]
+  },
+  {
+   "id": "activation_only_kl",
+   "macro": "\\FpgaKlActOnly",
+   "value": 0.004120707046240568,
+   "unit": "bits/token",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/fpga/decomp_natlong.json:vs_fp32_reference.Aq_int8_activations_only.kl",
+   "group": "predictive quality",
+   "tex": "0.00412",
+   "ci95": [
+    0.004061616957187653,
+    0.0041772471740841866
+   ],
+   "note": "NEW RUN 2026-12-11 (results/fpga/decomp_eval.py): fp32 weights, int8 activations with power-of-two scales at the accelerator's quantization points (incl. queries), exact cache, exact softmax/SiLU; same tokens"
+  },
+  {
+   "id": "activation_only_tv",
+   "macro": "\\FpgaTvActOnly",
+   "value": 0.022458015009760857,
+   "unit": "",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/fpga/decomp_natlong.json:vs_fp32_reference.Aq_int8_activations_only.tv",
+   "group": "predictive quality",
+   "tex": "0.022",
+   "ci95": [
+    0.022259360179305077,
+    0.022644877433776855
+   ]
+  },
+  {
+   "id": "activation_only_agree",
+   "macro": "\\FpgaAgreeActOnly",
+   "value": 96.96486592292786,
+   "unit": "%",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/fpga/decomp_natlong.json:vs_fp32_reference.Aq_int8_activations_only.agree",
+   "group": "predictive quality",
+   "tex": "97.0",
+   "ci95": [
+    96.85661792755127,
+    97.07008004188538
+   ]
+  },
+  {
+   "id": "weights_and_activations_kl",
+   "macro": "\\FpgaKlWeightAct",
+   "value": 0.2519754469394684,
+   "unit": "bits/token",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/summary_natlong.json:summary.D_fp4_k16_v16.kl",
+   "group": "predictive quality",
+   "tex": "0.252",
+   "ci95": [
+    0.24821855127811432,
+    0.25549691915512085
+   ],
+   "note": "system C: FP4 weights, int8 activations, table softmax/sigmoid, 16-bit cache (cache quantization taken out); bit-exact golden model"
+  },
+  {
+   "id": "weights_and_activations_tv",
+   "macro": "\\FpgaTvWeightAct",
+   "value": 0.18295562267303467,
+   "unit": "",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/summary_natlong.json:summary.D_fp4_k16_v16.tv",
+   "group": "predictive quality",
+   "tex": "0.183",
+   "ci95": [
+    0.18149517476558685,
+    0.18440452218055725
+   ]
+  },
+  {
+   "id": "weights_and_activations_agree",
+   "macro": "\\FpgaAgreeWeightAct",
+   "value": 77.43157744407654,
+   "unit": "%",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/summary_natlong.json:summary.D_fp4_k16_v16.agree",
+   "group": "predictive quality",
+   "tex": "77.4",
+   "ci95": [
+    77.09147930145264,
+    77.74109840393066
+   ]
+  },
+  {
+   "id": "combined_kl",
+   "macro": "\\FpgaKlCombined",
+   "value": 0.264233261346817,
+   "unit": "bits/token",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/summary_natlong.json:summary.D_fp4_k8_v8.kl",
+   "group": "predictive quality",
+   "tex": "0.264",
+   "ci95": [
+    0.2605212926864624,
+    0.2678561210632324
+   ],
+   "note": "system D: the accelerator as built; bit-exact golden model (reproduces the 8 committed golden token files)"
+  },
+  {
+   "id": "combined_tv",
+   "macro": "\\FpgaTvCombined",
+   "value": 0.18720781803131104,
+   "unit": "",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/summary_natlong.json:summary.D_fp4_k8_v8.tv",
+   "group": "predictive quality",
+   "tex": "0.187",
+   "ci95": [
+    0.185727059841156,
+    0.1886480301618576
+   ]
+  },
+  {
+   "id": "combined_agree",
+   "macro": "\\FpgaAgreeCombined",
+   "value": 76.97201371192932,
+   "unit": "%",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/summary_natlong.json:summary.D_fp4_k8_v8.agree",
+   "group": "predictive quality",
+   "tex": "77.0",
+   "ci95": [
+    76.6584038734436,
+    77.30088233947754
+   ]
+  },
+  {
+   "id": "combined_logloss_increase",
+   "macro": "\\FpgaLogLossCombined",
+   "value": 0.2632870376110077,
+   "unit": "bits/token",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/summary_natlong.json:summary.D_fp4_k8_v8.dll",
+   "group": "predictive quality",
+   "tex": "0.263",
+   "ci95": [
+    0.2566870152950287,
+    0.2697698175907135
+   ],
+   "note": "increase of next-token log-loss on the actual text"
+  },
+  {
+   "id": "combined_kl_model",
+   "macro": "\\FpgaKlCombinedModelSamples",
+   "value": 0.2534843683242798,
+   "unit": "bits/token",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/summary_model.json:summary.D_fp4_k8_v8.kl",
+   "group": "predictive quality",
+   "tex": "0.253",
+   "ci95": [
+    0.2491002082824707,
+    0.2583630084991455
+   ],
+   "note": "256 sequences; ancestral samples of the fp32 model"
+  },
+  {
+   "id": "combined_kl_greedy",
+   "macro": "\\FpgaKlCombinedGreedy",
+   "value": 0.20390956103801727,
+   "unit": "bits/token",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/summary_greedy.json:summary.D_fp4_k8_v8.kl",
+   "group": "predictive quality",
+   "tex": "0.204",
+   "ci95": [
+    0.19863179326057434,
+    0.2093331217765808
+   ],
+   "note": "256 sequences; fp32 greedy continuations of 8-token prompts, positions 7-254 (the authors' protocol)"
+  },
+  {
+   "id": "emulation_vs_golden_c_kl",
+   "macro": "\\FpgaKlEmuVsGoldenC",
+   "value": 0.007554078008979559,
+   "unit": "bits/token",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/fpga/decomp_natlong.json:validation.golden_C_vs_WA_emulated_C.kl",
+   "group": "predictive quality",
+   "tex": "0.00755",
+   "ci95": [
+    0.0074679553508758545,
+    0.0076452940702438354
+   ],
+   "note": "validation of the PyTorch emulation used for the weight-only and activation-only rows: golden-model system C against the emulation with both switched on"
+  },
+  {
+   "id": "emulation_vs_golden_c_agree",
+   "macro": "\\FpgaAgreeEmuVsGoldenC",
+   "value": 95.57087421417236,
+   "unit": "%",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/fpga/decomp_natlong.json:validation.golden_C_vs_WA_emulated_C.agree",
+   "group": "predictive quality",
+   "tex": "95.6"
+  },
+  {
+   "id": "emulated_c_kl",
+   "macro": "\\FpgaKlEmuC",
+   "value": 0.25224998593330383,
+   "unit": "bits/token",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/fpga/decomp_natlong.json:vs_fp32_reference.WA_emulated_C.kl",
+   "group": "predictive quality",
+   "tex": "0.252",
+   "note": "emulated weights + activations against fp32; golden-model system C gives 0.252"
+  },
+  {
+   "id": "emulated_d_kl",
+   "macro": "\\FpgaKlEmuD",
+   "value": 0.2630755603313446,
+   "unit": "bits/token",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/fpga/decomp_natlong.json:vs_fp32_reference.WAK_emulated_D.kl",
+   "group": "predictive quality",
+   "tex": "0.263",
+   "note": "emulated weights + activations + int8 cache against fp32; golden-model system D gives 0.264"
+  },
+  {
+   "id": "golden_rounding_floor_kl",
+   "macro": "\\FpgaKlFloor",
+   "value": 0.0067474860697984695,
+   "unit": "bits/token",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/summary_natlong.json:summary.DvsC_fp4_k20_v20.kl",
+   "group": "predictive quality",
+   "tex": "0.00675",
+   "ci95": [
+    0.006675112992525101,
+    0.006830038037151098
+   ],
+   "note": "golden model with a 20-bit cache against the same model with a 16-bit cache: the divergence two numerically equivalent runs of the quantized model show"
+  },
+  {
+   "id": "golden_rounding_floor_agree",
+   "macro": "\\FpgaAgreeFloor",
+   "value": 95.91707587242126,
+   "unit": "%",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/summary_natlong.json:summary.DvsC_fp4_k20_v20.agree",
+   "group": "predictive quality",
+   "tex": "95.9"
+  },
+  {
+   "id": "cache_inside_golden_kl",
+   "macro": "\\FpgaKlCacheInGolden",
+   "value": 0.020802108570933342,
+   "unit": "bits/token",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/summary_natlong.json:summary.DvsC_fp4_k8_v8.kl",
+   "group": "predictive quality",
+   "tex": "0.0208",
+   "ci95": [
+    0.020307712256908417,
+    0.02129899337887764
+   ],
+   "note": "system D against system C: the int8 cache inside the accelerator's arithmetic (includes the rounding floor)"
+  },
+  {
+   "id": "keys8_values4_kl",
+   "macro": "\\FpgaKlKeysEightValuesFour",
+   "value": 0.27624720335006714,
+   "unit": "bits/token",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/summary_natlong.json:summary.D_fp4_k8_v4.kl",
+   "group": "predictive quality",
+   "tex": "0.276",
+   "ci95": [
+    0.2726154625415802,
+    0.2801717221736908
+   ],
+   "note": "keys int8, values int4 (7 stored bits/number) against fp32; not synthesized"
+  },
+  {
+   "id": "weight_only_share_of_combined_pct",
+   "macro": "\\FpgaWeightSharePct",
+   "value": 93.33695157010385,
+   "unit": "%",
+   "evidence": "analytical estimate",
+   "source": "results/fpga/decomp_natlong.json:vs_fp32_reference.W_fp4_weights_only.kl / results/fpga_golden/summary_natlong.json:summary.D_fp4_k8_v8.kl",
+   "group": "predictive quality",
+   "tex": "93",
+   "note": "ratio of two KLs measured in different simulators; KL is not additive, so this is a size comparison, not an attribution"
+  },
+  {
+   "id": "cache_increment_kl",
+   "macro": "\\FpgaKlCacheIncrement",
+   "value": 0.012257814407348633,
+   "unit": "bits/token",
+   "evidence": "analytical estimate",
+   "source": "results/fpga_golden/summary_natlong.json:summary.D_fp4_k8_v8.kl - results/fpga_golden/summary_natlong.json:summary.D_fp4_k16_v16.kl",
+   "group": "predictive quality",
+   "tex": "0.012",
+   "note": "KL(A||D) - KL(A||C): what the int8 cache adds on top of the rest of the arithmetic"
+  },
+  {
+   "id": "cache_increment_share_pct",
+   "macro": "\\FpgaCacheIncrementPct",
+   "value": 4.639012645444264,
+   "unit": "%",
+   "evidence": "analytical estimate",
+   "source": "results/fpga_golden/summary_natlong.json:summary",
+   "group": "predictive quality",
+   "tex": "4.6"
+  },
+  {
+   "id": "sum_single_factor_kl",
+   "macro": "\\FpgaKlSumSingle",
+   "value": 0.2571257222443819,
+   "unit": "bits/token",
+   "evidence": "analytical estimate",
+   "source": "results/fpga_golden/summary_natlong.json:summary.B_fp32_int8.kl + results/fpga/decomp_natlong.json:vs_fp32_reference.W_fp4_weights_only.kl + results/fpga/decomp_natlong.json:vs_fp32_reference.Aq_int8_activations_only.kl",
+   "group": "predictive quality",
+   "tex": "0.257",
+   "note": "sum of the three single-factor KLs, for comparison with the combined 0.264"
+  },
+  {
+   "id": "fp4_weight_relative_squared_error",
+   "macro": "\\FpgaWeightRelErr",
+   "value": 0.00910460706665358,
+   "unit": "",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/fpga/decomp_natlong.json:checks.fp4_weight_relative_squared_error",
+   "group": "predictive quality",
+   "tex": "0.0091",
+   "note": "mean over the 8 tensor types of ||Q(W)-W||^2/||W||^2 (range 0.0085 to 0.0108); 20.4 dB"
+  },
+  {
+   "id": "authors_agreement_pct",
+   "macro": "\\FpgaAgreeAuthors",
+   "value": 85.3,
+   "unit": "%",
+   "evidence": "stated in the original accelerator README, not reproduced",
+   "source": "ACCEL/README.md:53",
+   "group": "claims",
+   "tex": "85.3",
+   "note": "teacher-forced on llama2.c's own outputs; the reference outputs and the count are not in the repository"
+  },
+  {
+   "id": "agreement_8_prompts_pct",
+   "macro": "\\FpgaAgreeEightPrompts",
+   "value": 78.72943845717526,
+   "unit": "%",
+   "evidence": "software simulation (golden model)",
+   "source": "docs/RESULTS.md:53; recounted 2026-12-11 from build/ref_out/{s260K,tok/c260_*}.{prompt,argmax} with build/fp4_eval tf (8-bit cache)",
+   "group": "claims",
+   "tex": "78.7",
+   "note": "1388/1763 generated positions of the repository's 8 prompts (tb_fp4.cpp protocol); per prompt 61.9% to 88.5%"
+  },
+  {
+   "id": "agreement_8_prompts_agree",
+   "macro": "\\FpgaAgreeEightPromptsNum",
+   "value": 1388,
+   "unit": "positions",
+   "evidence": "software simulation (golden model)",
+   "source": "docs/RESULTS.md:53; recount 2026-12-11",
+   "group": "claims",
+   "tex": "1{,}388"
+  },
+  {
+   "id": "agreement_8_prompts_total",
+   "macro": "\\FpgaAgreeEightPromptsDen",
+   "value": 1763,
+   "unit": "positions",
+   "evidence": "software simulation (golden model)",
+   "source": "docs/RESULTS.md:53; recount 2026-12-11",
+   "group": "claims",
+   "tex": "1{,}763"
+  },
+  {
+   "id": "agreement_greedy_pct",
+   "macro": "\\FpgaAgreeGreedy",
+   "value": 81.41223192214966,
+   "unit": "%",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/summary_greedy.json:summary.D_fp4_k8_v8.agree",
+   "group": "claims",
+   "tex": "81.4",
+   "ci95": [
+    80.89245557785034,
+    81.94001317024231
+   ],
+   "note": "256 fp32 greedy continuations of 8-token validation prompts, positions 7-254 (the authors' protocol, large sample)"
+  },
+  {
+   "id": "agreement_model_pct",
+   "macro": "\\FpgaAgreeModelSamples",
+   "value": 78.9843738079071,
+   "unit": "%",
+   "evidence": "software simulation (golden model)",
+   "source": "results/fpga_golden/summary_model.json:summary.D_fp4_k8_v8.agree",
+   "group": "claims",
+   "tex": "79.0",
+   "ci95": [
+    78.58911752700806,
+    79.3765664100647
+   ],
+   "note": "256 ancestral samples of the fp32 model"
+  },
+  {
+   "id": "golden_positions_reproduced",
+   "macro": "\\FpgaGoldenPositions",
+   "value": 2022,
+   "unit": "positions",
+   "evidence": "software simulation (golden model)",
+   "source": "docs/RESULTS.md:45; re-run 2026-12-11: build/fp4_eval golden ACCEL/xem7310/fp4/golden -> PASS",
+   "group": "claims",
+   "tex": "2{,}022",
+   "note": "the instrumented golden model at 8 bits reproduces all 8 committed golden token files; that the board reproduces them is the authors' statement (ACCEL/README.md:19)"
+  },
+  {
+   "id": "tokens_per_second",
+   "macro": "\\FpgaTokPerSec",
+   "value": 13333,
+   "unit": "tokens/s",
+   "evidence": "stated in the original accelerator README, not reproduced",
+   "source": "ACCEL/xem7310/README.md:16",
+   "group": "claims",
+   "tex": "13{,}333",
+   "note": "measured by the authors on the board, 256 positions; no log in the repository"
+  },
+  {
+   "id": "tokens_per_second_usb_stream",
+   "macro": "\\FpgaTokPerSecStream",
+   "value": 9053,
+   "unit": "tokens/s",
+   "evidence": "stated in the original accelerator README, not reproduced",
+   "source": "ACCEL/xem7310/README.md:17",
+   "group": "claims",
+   "tex": "9{,}053"
+  },
+  {
+   "id": "cycles_per_token",
+   "macro": "\\FpgaCyclesPerToken",
+   "value": 10000,
+   "unit": "cycles",
+   "evidence": "stated in the original accelerator README, not reproduced",
+   "source": "ACCEL/xem7310/README.md:15",
+   "group": "claims",
+   "tex": "10{,}000",
+   "note": "stated as 10.0k, average over 256 positions"
+  },
+  {
+   "id": "tokens_per_second_from_clock",
+   "macro": "\\FpgaTokPerSecCheck",
+   "value": 13333.3,
+   "unit": "tokens/s",
+   "evidence": "analytical estimate",
+   "source": "CLONE/xem7310/bitstreams/llama_xem7310_top.timing.rpt:156 / ACCEL/xem7310/README.md:15",
+   "group": "claims",
+   "tex": "13{,}333",
+   "note": "133.33 MHz / 10,000 cycles: the authors' rate is consistent with their cycle count"
+  },
+  {
+   "id": "cache_rows_read_avg",
+   "macro": "\\FpgaCacheRowsReadAvg",
+   "value": 1285,
+   "unit": "rows/token",
+   "evidence": "analytical estimate",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:491-512,536-570 (pass A reads one key row, pass C one value row per clock, II = 1); results/fpga_hw/hardware.json:analytic",
+   "group": "memory traffic per generated token",
+   "tex": "1{,}285",
+   "note": "2 x 5 layers x (t+1) rows at position t, averaged over t = 0..255"
+  },
+  {
+   "id": "cache_read_bits_avg",
+   "macro": "\\FpgaCacheReadBitsAvg",
+   "value": 370080,
+   "unit": "bits/token",
+   "evidence": "analytical estimate",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:491-512,536-570 (pass A reads one key row, pass C one value row per clock, II = 1); results/fpga_hw/hardware.json:analytic",
+   "group": "memory traffic per generated token",
+   "tex": "370{,}080"
+  },
+  {
+   "id": "cache_read_kilobytes_avg",
+   "macro": "\\FpgaCacheReadKbAvg",
+   "value": 46.26,
+   "unit": "kB/token",
+   "evidence": "analytical estimate",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:491-512,536-570 (pass A reads one key row, pass C one value row per clock, II = 1); results/fpga_hw/hardware.json:analytic",
+   "group": "memory traffic per generated token",
+   "tex": "46.3"
+  },
+  {
+   "id": "cache_read_kilobytes_last",
+   "macro": "\\FpgaCacheReadKbLast",
+   "value": 92.16,
+   "unit": "kB/token",
+   "evidence": "analytical estimate",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:491-512,536-570 (pass A reads one key row, pass C one value row per clock, II = 1); results/fpga_hw/hardware.json:analytic",
+   "group": "memory traffic per generated token",
+   "tex": "92.2",
+   "note": "at position 255: the whole cache once"
+  },
+  {
+   "id": "cache_read_kilobytes_avg_fp32",
+   "macro": "\\FpgaCacheReadKbAvgFp",
+   "value": 164.48,
+   "unit": "kB/token",
+   "evidence": "analytical estimate",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:491-512,536-570 (pass A reads one key row, pass C one value row per clock, II = 1); results/fpga_hw/hardware.json:analytic",
+   "group": "memory traffic per generated token",
+   "tex": "164.5",
+   "note": "the same scan over an fp32 cache"
+  },
+  {
+   "id": "cache_write_bits",
+   "macro": "\\FpgaCacheWriteBits",
+   "value": 2880,
+   "unit": "bits/token",
+   "evidence": "analytical estimate",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:449-459",
+   "group": "memory traffic per generated token",
+   "tex": "2{,}880",
+   "note": "10 rows"
+  },
+  {
+   "id": "weight_rom_read_bits",
+   "macro": "\\FpgaRomReadBits",
+   "value": 1253664,
+   "unit": "bits/token",
+   "evidence": "analytical estimate",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:594-609,365-376",
+   "group": "memory traffic per generated token",
+   "tex": "1{,}253{,}664",
+   "note": "every matmul reads each of its ROM words once (2,176 words of 576 bits) + one 288-bit chunk for the embedding"
+  },
+  {
+   "id": "weight_rom_read_kilobytes",
+   "macro": "\\FpgaRomReadKb",
+   "value": 156.708,
+   "unit": "kB/token",
+   "evidence": "analytical estimate",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:594-609",
+   "group": "memory traffic per generated token",
+   "tex": "156.7"
+  },
+  {
+   "id": "memory_traffic_kilobytes_avg",
+   "macro": "\\FpgaTrafficKbAvg",
+   "value": 203.328,
+   "unit": "kB/token",
+   "evidence": "analytical estimate",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:586-610",
+   "group": "memory traffic per generated token",
+   "tex": "203",
+   "note": "weights ROM + cache reads + cache writes, average position; registers and side tables excluded"
+  },
+  {
+   "id": "cache_share_of_traffic_avg_pct",
+   "macro": "\\FpgaCacheTrafficSharePct",
+   "value": 22.928470254957507,
+   "unit": "%",
+   "evidence": "analytical estimate",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:586-610",
+   "group": "memory traffic per generated token",
+   "tex": "23"
+  },
+  {
+   "id": "cache_share_of_traffic_last_pct",
+   "macro": "\\FpgaCacheTrafficShareLastPct",
+   "value": 37.122634695941066,
+   "unit": "%",
+   "evidence": "analytical estimate",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:586-610",
+   "group": "memory traffic per generated token",
+   "tex": "37",
+   "note": "at position 255"
+  },
+  {
+   "id": "attention_scan_share_of_cycles_pct",
+   "macro": "\\FpgaScanCyclePct",
+   "value": 12.85,
+   "unit": "%",
+   "evidence": "analytical estimate",
+   "source": "results/fpga_hw/hardware.json:analytic.scan_share_of_reported_cycles",
+   "group": "memory traffic per generated token",
+   "tex": "13",
+   "note": "1,285 scan cycles of the authors' 10,000 cycles per token"
+  },
+  {
+   "id": "cache_read_rate_avg_gbps",
+   "macro": "\\FpgaCacheReadGbps",
+   "value": 4.93427664,
+   "unit": "Gb/s",
+   "evidence": "analytical estimate",
+   "source": "results/fpga_hw/hardware.json:analytic.cache_read_rate_average_bits_per_s",
+   "group": "memory traffic per generated token",
+   "tex": "4.9",
+   "note": "at the authors' 13,333 tokens/s"
+  },
+  {
+   "id": "cache_read_rate_peak_gbps",
+   "macro": "\\FpgaCacheReadPeakGbps",
+   "value": 38.399904,
+   "unit": "Gb/s",
+   "evidence": "analytical estimate",
+   "source": "results/fpga_hw/hardware.json:analytic.cache_read_rate_peak_bits_per_s",
+   "group": "memory traffic per generated token",
+   "tex": "38.4",
+   "note": "one 288-bit row per 7.5 ns clock while a scan runs"
+  },
+  {
+   "id": "dequant_multipliers_per_cache_number",
+   "macro": "\\FpgaDequantMultPerCacheNumber",
+   "value": 0,
+   "unit": "multipliers",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:506-508,560-565",
+   "group": "reconstruction (dequantization) complexity",
+   "tex": "0",
+   "note": "power-of-two scales: the stored int8 codes enter the integer dot product (keys) and the integer weighted sum (values) directly"
+  },
+  {
+   "id": "dequant_shifts_per_cache_row_read",
+   "macro": "\\FpgaDequantShiftsPerRow",
+   "value": 8,
+   "unit": "barrel shifts per row read",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:506-508,562-564",
+   "group": "reconstruction (dequantization) complexity",
+   "tex": "8",
+   "note": "keys: one exponent subtraction and one arithmetic right shift (<= 24) of each head's integer score; values: one shift (-16..+8) of each head's 16-bit softmax weight"
+  },
+  {
+   "id": "dequant_float_ops_per_attention_output",
+   "macro": "\\FpgaDequantFloatOpsPerOutput",
+   "value": 2,
+   "unit": "float operations per output number",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:582",
+   "group": "reconstruction (dequantization) complexity",
+   "tex": "2",
+   "note": "after the scan: one integer-to-float conversion with an exponent add, and one fp32 multiply by 1/S; 64 outputs per layer"
+  },
+  {
+   "id": "weight_decode_multiplies_per_block",
+   "macro": "\\FpgaWeightDecodeMultPerBlock",
+   "value": 1,
+   "unit": "multiplies per 16 weights",
+   "evidence": "accelerator source code (exact count)",
+   "source": "ACCEL/xem7310/fp4/llama_fp4.cpp:148-158,221-223",
+   "group": "reconstruction (dequantization) complexity",
+   "tex": "1",
+   "note": "per weight: a 3-bit select among {0,x,2x,3x,4x,6x,8x,12x} (3x precomputed once per activation) and a sign; per block: one multiply by the 4-bit mantissa and one left shift by the 4-bit exponent; per output row: one int-to-float and one fp32 multiply"
+  },
+  {
+   "id": "bits_for_kl_0.1_pow2:g8",
+   "macro": "\\FpgaBitsKlTenthIntPowTwoPerHead",
+   "value": 6.9169348989623884,
+   "unit": "stored bits/number",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/tiny/index_natlong.json:pow2:g8 family, KV|oneshot|cur0",
+   "group": "cache formats at equal KL",
+   "tex": "6.9",
+   "note": "signed integers, power-of-two scale per 8 numbers (the accelerator's family; 8-bit exponent per 8 = +1 bit). Log-linear interpolation between measured widths; smallest measured width meeting KL <= 0.1: 7 stored bits (KL 0.0869). fp32 weights, cache compressed once, 192-256 sequences x 512 positions"
+  },
+  {
+   "id": "bits_for_kl_0.01_pow2:g8",
+   "macro": "\\FpgaBitsKlHundredthIntPowTwoPerHead",
+   "value": 8.398341508682911,
+   "unit": "stored bits/number",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/tiny/index_natlong.json:pow2:g8 family, KV|oneshot|cur0",
+   "group": "cache formats at equal KL",
+   "tex": "8.4",
+   "note": "signed integers, power-of-two scale per 8 numbers (the accelerator's family; 8-bit exponent per 8 = +1 bit). Log-linear interpolation between measured widths; smallest measured width meeting KL <= 0.01: 9 stored bits (KL 0.00395). fp32 weights, cache compressed once, 192-256 sequences x 512 positions"
+  },
+  {
+   "id": "bits_for_kl_0.1_minmax:g32",
+   "macro": "\\FpgaBitsKlTenthIntOffsetScalePerRow",
+   "value": 6.37628483922599,
+   "unit": "stored bits/number",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/tiny/index_natlong.json:minmax:g32 family, KV|oneshot|cur0",
+   "group": "cache formats at equal KL",
+   "tex": "6.4",
+   "note": "unsigned integers, fp16 offset and scale per 32 numbers (KIVI-style; +1 bit). Log-linear interpolation between measured widths; smallest measured width meeting KL <= 0.1: 7 stored bits (KL 0.0353). fp32 weights, cache compressed once, 192-256 sequences x 512 positions"
+  },
+  {
+   "id": "bits_for_kl_0.01_minmax:g32",
+   "macro": "\\FpgaBitsKlHundredthIntOffsetScalePerRow",
+   "value": ">7",
+   "unit": "stored bits/number",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/tiny/index_natlong.json:minmax:g32 family, KV|oneshot|cur0",
+   "group": "cache formats at equal KL",
+   "tex": "$>$7",
+   "note": "unsigned integers, fp16 offset and scale per 32 numbers (KIVI-style; +1 bit). Not reached by any measured width: best measured 7 stored bits, KL 0.0353"
+  },
+  {
+   "id": "bits_for_kl_0.1_lloyd",
+   "macro": "\\FpgaBitsKlTenthLloydMaxPerChannel",
+   "value": 4.416390582943781,
+   "unit": "stored bits/number",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/tiny/index_natlong.json:lloyd family, KV|oneshot|cur0",
+   "group": "cache formats at equal KL",
+   "tex": "4.4",
+   "note": "per-channel Lloyd-Max codebook fitted on calibration text; no per-token metadata; codebook storage not counted; table lookup to reconstruct. Log-linear interpolation between measured widths; smallest measured width meeting KL <= 0.1: 5 stored bits (KL 0.0473). fp32 weights, cache compressed once, 192-256 sequences x 512 positions"
+  },
+  {
+   "id": "bits_for_kl_0.01_lloyd",
+   "macro": "\\FpgaBitsKlHundredthLloydMaxPerChannel",
+   "value": ">6",
+   "unit": "stored bits/number",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/tiny/index_natlong.json:lloyd family, KV|oneshot|cur0",
+   "group": "cache formats at equal KL",
+   "tex": "$>$6",
+   "note": "per-channel Lloyd-Max codebook fitted on calibration text; no per-token metadata; codebook storage not counted; table lookup to reconstruct. Not reached by any measured width: best measured 6 stored bits, KL 0.0189"
+  },
+  {
+   "id": "int8_format_kl_once",
+   "macro": "\\FpgaKlIntEightOnce",
+   "value": 0.003945215738525984,
+   "unit": "bits/token",
+   "evidence": "software simulation (fp32 model)",
+   "source": "results/tiny/index_natlong.json:pow2:8:g8|KV|oneshot|cur0|all|post.kl",
+   "group": "cache formats at equal KL",
+   "tex": "0.0039",
+   "note": "the accelerator's cache format on the fp32 model, cache compressed once, current row exact, 256 sequences x 512 positions (kept quantized with the current row: 0.0064, system B)"
+  }
+ ],
+ "formats_at_equal_kl": {
+  "source": "results/tiny/index_natlong.json",
+  "setting": "fp32 weights and activations, cache compressed once, current row exact, natural text, 192-256 sequences x 512 positions; keys and values in the same format",
+  "families": {
+   "pow2:g8": {
+    "description": "signed integers, power-of-two scale per 8 numbers (the accelerator's family; 8-bit exponent per 8 = +1 bit)",
+    "measured": [
+     {
+      "stored_bits": 3.0,
+      "kl": 4.860070962977634,
+      "tv": 0.7651433883164648,
+      "agree": 0.14667510986328125,
+      "fmt": "pow2:2:g8"
+     },
+     {
+      "stored_bits": 4.0,
+      "kl": 3.68043395430084,
+      "tv": 0.6536838344077818,
+      "agree": 0.271209716796875,
+      "fmt": "pow2:3:g8"
+     },
+     {
+      "stored_bits": 5.0,
+      "kl": 1.7909287924801882,
+      "tv": 0.4465033628063889,
+      "agree": 0.499542236328125,
+      "fmt": "pow2:4:g8"
+     },
+     {
+      "stored_bits": 6.0,
+      "kl": 0.4738937094257147,
+      "tv": 0.21212723588589105,
+      "agree": 0.7575912475585938,
+      "fmt": "pow2:5:g8"
+     },
+     {
+      "stored_bits": 7.0,
+      "kl": 0.08685405241925118,
+      "tv": 0.0876468499387355,
+      "agree": 0.893585205078125,
+      "fmt": "pow2:6:g8"
+     },
+     {
+      "stored_bits": 9.0,
+      "kl": 0.003945215738525984,
+      "tv": 0.01906257790226664,
+      "agree": 0.9749069213867188,
+      "fmt": "pow2:8:g8"
+     },
+     {
+      "stored_bits": 11.0,
+      "kl": 0.00023748088580928737,
+      "tv": 0.0046795018561268,
+      "agree": 0.9936294555664062,
+      "fmt": "pow2:10:g8"
+     },
+     {
+      "stored_bits": 13.0,
+      "kl": 1.4874404695343524e-05,
+      "tv": 0.0011672860269577253,
+      "agree": 0.9984588623046875,
+      "fmt": "pow2:12:g8"
+     },
+     {
+      "stored_bits": 17.0,
+      "kl": 5.844897493325128e-08,
+      "tv": 7.373118385071386e-05,
+      "agree": 0.9998550415039062,
+      "fmt": "pow2:16:g8"
+     }
+    ],
+    "kl<=0.1": {
+     "interpolated_stored_bits": 6.9169348989623884,
+     "smallest_measured_stored_bits": 7.0,
+     "kl_at_that_width": 0.08685405241925118,
+     "best_measured": null
+    },
+    "kl<=0.01": {
+     "interpolated_stored_bits": 8.398341508682911,
+     "smallest_measured_stored_bits": 9.0,
+     "kl_at_that_width": 0.003945215738525984,
+     "best_measured": null
+    }
+   },
+   "minmax:g32": {
+    "description": "unsigned integers, fp16 offset and scale per 32 numbers (KIVI-style; +1 bit)",
+    "measured": [
+     {
+      "stored_bits": 3.0,
+      "kl": 5.187019117842855,
+      "tv": 0.7768720593459478,
+      "agree": 0.14342244466145831,
+      "fmt": "minmax:2:g32"
+     },
+     {
+      "stored_bits": 4.0,
+      "kl": 3.004720414752459,
+      "tv": 0.5917590043730866,
+      "agree": 0.3408101399739583,
+      "fmt": "minmax:3:g32"
+     },
+     {
+      "stored_bits": 5.0,
+      "kl": 0.9929975839348654,
+      "tv": 0.3225502608011931,
+      "agree": 0.634368896484375,
+      "fmt": "minmax:4:g32"
+     },
+     {
+      "stored_bits": 7.0,
+      "kl": 0.03533421821900915,
+      "tv": 0.057731192440228715,
+      "agree": 0.928070068359375,
+      "fmt": "minmax:6:g32"
+     }
+    ],
+    "kl<=0.1": {
+     "interpolated_stored_bits": 6.37628483922599,
+     "smallest_measured_stored_bits": 7.0,
+     "kl_at_that_width": 0.03533421821900915,
+     "best_measured": null
+    },
+    "kl<=0.01": {
+     "interpolated_stored_bits": null,
+     "smallest_measured_stored_bits": null,
+     "kl_at_that_width": null,
+     "best_measured": {
+      "stored_bits": 7.0,
+      "kl": 0.03533421821900915
+     }
+    }
+   },
+   "lloyd": {
+    "description": "per-channel Lloyd-Max codebook fitted on calibration text; no per-token metadata; codebook storage not counted; table lookup to reconstruct",
+    "measured": [
+     {
+      "stored_bits": 2.0,
+      "kl": 2.40596195555544,
+      "tv": 0.5423394613102754,
+      "agree": 0.384002685546875,
+      "fmt": "lloyd:2"
+     },
+     {
+      "stored_bits": 3.0,
+      "kl": 0.7630042864541489,
+      "tv": 0.2894369929868569,
+      "agree": 0.6691691080729166,
+      "fmt": "lloyd:3"
+     },
+     {
+      "stored_bits": 4.0,
+      "kl": 0.17068060003137187,
+      "tv": 0.1292714533760194,
+      "agree": 0.8423665364583333,
+      "fmt": "lloyd:4"
+     },
+     {
+      "stored_bits": 5.0,
+      "kl": 0.04726859577772291,
+      "tv": 0.0670714779073612,
+      "agree": 0.9153035481770833,
+      "fmt": "lloyd:5"
+     },
+     {
+      "stored_bits": 6.0,
+      "kl": 0.018933737233079163,
+      "tv": 0.0404652516508036,
+      "agree": 0.9466044108072917,
+      "fmt": "lloyd:6"
+     }
+    ],
+    "kl<=0.1": {
+     "interpolated_stored_bits": 4.416390582943781,
+     "smallest_measured_stored_bits": 5.0,
+     "kl_at_that_width": 0.04726859577772291,
+     "best_measured": null
+    },
+    "kl<=0.01": {
+     "interpolated_stored_bits": null,
+     "smallest_measured_stored_bits": null,
+     "kl_at_that_width": null,
+     "best_measured": {
+      "stored_bits": 6.0,
+      "kl": 0.018933737233079163
+     }
+    }
+   }
+  },
+  "single_points": {
+   "pow2:8:g8": {
+    "stored_bits": 9.0,
+    "kl": 0.003945215738525984,
+    "tv": 0.01906257790226664,
+    "agree": 0.9749069213867188,
+    "n_seq": 256
+   },
+   "pow2:8:g32": {
+    "stored_bits": 8.25,
+    "kl": 0.006096458210405022,
+    "tv": 0.0243411438121909,
+    "agree": 0.9685872395833333,
+    "n_seq": 192
+   },
+   "absmax:8:g32": {
+    "stored_bits": 8.5,
+    "kl": 0.002467896972426386,
+    "tv": 0.015565231640240481,
+    "agree": 0.9791056315104166,
+    "n_seq": 192
+   },
+   "fp16": {
+    "stored_bits": 16.0,
+    "kl": 2.067325036081668e-06,
+    "tv": 0.00042901326133008204,
+    "agree": 0.9993057250976562,
+    "n_seq": 256
+   },
+   "e2m1:g16:s16": {
+    "stored_bits": 5.0,
+    "kl": 0.8054922758537579,
+    "tv": 0.28834146933390037,
+    "agree": 0.6725870768229167,
+    "n_seq": 192
+   },
+   "e2m1:g8:pow2": {
+    "stored_bits": 5.0,
+    "kl": 1.1721811072488117,
+    "tv": 0.3564558824674871,
+    "agree": 0.5972086588541666,
+    "n_seq": 192
+   },
+   "minmax:6:g8": {
+    "stored_bits": 10.0,
+    "kl": 0.011174907443901198,
+    "tv": 0.031966427917019764,
+    "agree": 0.9590250651041666,
+    "n_seq": 192
+   }
+  },
+  "replication_companion": {
+   "source": "COMPANION/analysis.json:configs (1,000 windows, 256 cached tokens)",
+   "families": {
+    "pow2:g8": {
+     "pattern": "pow2:{b}:8:per_token",
+     "measured": [
+      [
+       3.0,
+       4.875593548787564
+      ],
+      [
+       4.0,
+       3.3321583692429
+      ],
+      [
+       5.0,
+       2.2217403674255594
+      ],
+      [
+       6.0,
+       0.4982932593642115
+      ],
+      [
+       7.0,
+       0.0998771548254331
+      ],
+      [
+       9.0,
+       0.004048336109962934
+      ]
+     ],
+     "kl<=0.1": {
+      "interpolated_stored_bits": 6.999235210082782,
+      "smallest_measured_stored_bits": 7.0
+     },
+     "kl<=0.01": {
+      "interpolated_stored_bits": 8.43581903251004,
+      "smallest_measured_stored_bits": 9.0
+     }
+    },
+    "minmax:g32": {
+     "pattern": "int:{b}:32:per_token",
+     "measured": [
+      [
+       3.0,
+       5.31254908944742
+      ],
+      [
+       4.0,
+       3.0686124492774938
+      ],
+      [
+       5.0,
+       1.003362428778465
+      ],
+      [
+       7.0,
+       0.03747020748737364
+      ],
+      [
+       9.0,
+       0.002173455499848695
+      ]
+     ],
+     "kl<=0.1": {
+      "interpolated_stored_bits": 6.402826248666482,
+      "smallest_measured_stored_bits": 7.0
+     },
+     "kl<=0.01": {
+      "interpolated_stored_bits": 7.9278927612759045,
+      "smallest_measured_stored_bits": 9.0
+     }
+    },
+    "per-channel scale (companion only)": {
+     "pattern": "int:{b}:32",
+     "measured": [
+      [
+       2.0,
+       7.067634553975449
+      ],
+      [
+       3.0,
+       1.4050129324093183
+      ],
+      [
+       4.0,
+       0.18312972404242442
+      ],
+      [
+       5.0,
+       0.0377154517236749
+      ],
+      [
+       6.0,
+       0.005767177260089926
+      ],
+      [
+       7.0,
+       0.0015704962430334035
+      ],
+      [
+       9.0,
+       9.320754915130593e-05
+      ]
+     ],
+     "kl<=0.1": {
+      "interpolated_stored_bits": 4.382896686252934,
+      "smallest_measured_stored_bits": 5.0
+     },
+     "kl<=0.01": {
+      "interpolated_stored_bits": 5.706903393617391,
+      "smallest_measured_stored_bits": 6.0
+     }
+    }
+   }
+  }
+ },
+ "decomposition_model_samples": {
+  "W_fp4_weights_only": {
+   "kl": [
+    0.23699140548706055,
+    0.23278175294399261,
+    0.2411271631717682
+   ],
+   "tv": [
+    0.17021457850933075,
+    0.16848257184028625,
+    0.17199453711509705
+   ],
+   "agree": [
+    0.7956342101097107,
+    0.7916973233222961,
+    0.7996783256530762
+   ],
+   "dll": [
+    0.2328636199235916,
+    0.22586283087730408,
+    0.2399003952741623
+   ]
+  },
+  "Aq_int8_activations_only": {
+   "kl": [
+    0.004078960977494717,
+    0.004006361588835716,
+    0.004152294248342514
+   ],
+   "tv": [
+    0.021675288677215576,
+    0.021412501111626625,
+    0.021922342479228973
+   ],
+   "agree": [
+    0.9703431725502014,
+    0.9689338207244873,
+    0.9716145992279053
+   ],
+   "dll": [
+    0.004219407215714455,
+    0.0033965131733566523,
+    0.005093194078654051
+   ]
+  },
+  "WA_emulated_C": {
+   "kl": [
+    0.24264463782310486,
+    0.23809190094470978,
+    0.24693235754966736
+   ],
+   "tv": [
+    0.17246466875076294,
+    0.17065005004405975,
+    0.17438969016075134
+   ],
+   "agree": [
+    0.7936427593231201,
+    0.7896580100059509,
+    0.7975949048995972
+   ],
+   "dll": [
+    0.23807504773139954,
+    0.2309640496969223,
+    0.24480898678302765
+   ]
+  },
+  "WAK_emulated_D": {
+   "kl": [
+    0.2541968822479248,
+    0.24956238269805908,
+    0.2588635981082916
+   ],
+   "tv": [
+    0.17607834935188293,
+    0.17416194081306458,
+    0.1780093014240265
+   ],
+   "agree": [
+    0.7894454598426819,
+    0.785552978515625,
+    0.7934283018112183
+   ],
+   "dll": [
+    0.2512790858745575,
+    0.24398213624954224,
+    0.2581043541431427
+   ]
+  },
+  "K_int8_cache_only": {
+   "kl": [
+    0.00666979793459177,
+    0.006448643747717142,
+    0.0069211069494485855
+   ],
+   "tv": [
+    0.02505257911980152,
+    0.02464795485138893,
+    0.0254327654838562
+   ],
+   "agree": [
+    0.9672947525978088,
+    0.965747594833374,
+    0.9687194228172302
+   ],
+   "dll": [
+    0.006697113160043955,
+    0.005627320148050785,
+    0.007800678256899118
+   ]
+  },
+  "golden_C_k16_v16": {
+   "kl": [
+    0.24267619848251343,
+    0.23852026462554932,
+    0.24684208631515503
+   ],
+   "tv": [
+    0.17238441109657288,
+    0.17066052556037903,
+    0.1742088794708252
+   ],
+   "agree": [
+    0.7934895753860474,
+    0.7896748781204224,
+    0.7977941036224365
+   ],
+   "dll": [
+    0.23815619945526123,
+    0.2312806397676468,
+    0.2452278882265091
+   ]
+  },
+  "golden_D_k8_v8": {
+   "kl": [
+    0.2534843683242798,
+    0.2490978240966797,
+    0.2578699290752411
+   ],
+   "tv": [
+    0.17597326636314392,
+    0.17418314516544342,
+    0.17776267230510712
+   ],
+   "agree": [
+    0.789843738079071,
+    0.7858608961105347,
+    0.793749988079071
+   ],
+   "dll": [
+    0.249556764960289,
+    0.24265238642692566,
+    0.25672924518585205
+   ]
+  }
+ },
+ "recount_8_prompts": {
+  "agree": 1388,
+  "total": 1763,
+  "min": 61.9,
+  "max": 88.5,
+  "golden_positions": 2022,
+  "per_prompt": {
+   "s260K": [
+    223,
+    252
+   ],
+   "c260_1": [
+    223,
+    252
+   ],
+   "c260_2": [
+    155,
+    195
+   ],
+   "c260_3": [
+    145,
+    174
+   ],
+   "c260_4": [
+    130,
+    210
+   ],
+   "c260_5": [
+    189,
+    240
+   ],
+   "c260_6": [
+    140,
+    202
+   ],
+   "c260_7": [
+    183,
+    238
+   ]
+  },
+  "command": "build/fp4_eval tf <tokens.i32> 8 256 256 <prefix> 8 8, tokens = fp32 greedy sequences of build/ref_out/{s260K,tok/c260_1..7}.{prompt,argmax} (tb_fp4.cpp protocol), argmax compared at generated positions",
+  "date": "2026-12-11"
+ },
+ "new_runs_2026-12-11": [
+  {
+   "what": "weight-only and activation-only decomposition, natural text (384 sequences x 256 positions), with golden-model validation runs",
+   "command": "PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 .venv/bin/python results/fpga/decomp_eval.py natlong --threads 2",
+   "runtime_s": 199,
+   "outputs": [
+    "results/fpga/decomp_natlong.json",
+    "results/fpga/decomp_natlong.log"
+   ]
+  },
+  {
+   "what": "the same on model samples (256 sequences x 256 positions)",
+   "command": "PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 .venv/bin/python results/fpga/decomp_eval.py model --threads 2",
+   "runtime_s": 157,
+   "outputs": [
+    "results/fpga/decomp_model.json",
+    "results/fpga/decomp_model.log"
+   ]
+  },
+  {
+   "what": "golden check of the instrumented golden model (verification, no new number)",
+   "command": "./build/fp4_eval golden ACCEL/xem7310/fp4/golden",
+   "runtime_s": 2,
+   "outputs": [
+    "stdout only: selftest ok; golden check PASS (2022 positions, kb=8 vb=8)"
+   ]
+  },
+  {
+   "what": "recount of the 8-prompt teacher-forced agreement (verification of docs/RESULTS.md:53)",
+   "command": "build/fp4_eval tf <tokens.i32> 8 256 256 <prefix> 8 8, tokens = fp32 greedy sequences of build/ref_out/{s260K,tok/c260_1..7}.{prompt,argmax} (tb_fp4.cpp protocol), argmax compared at generated positions",
+   "runtime_s": 2,
+   "outputs": [
+    "recount_8_prompts in this file; temporary files not kept"
+   ]
+  },
+  {
+   "what": "weight ROM regeneration (verification, no new number)",
+   "command": "python CLONE/llama/fp4/convert.py third_party/stories260K/stories260K.bin <tmp>/model_rom.h; cmp <tmp>/model_rom.h fpga_golden/model_rom.h",
+   "runtime_s": 1,
+   "outputs": [
+    "identical to fpga_golden/model_rom.h and to CLONE/xem7310/fp4/model_rom.h"
+   ]
+  }
+ ]
+}

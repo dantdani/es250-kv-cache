@@ -1,0 +1,44 @@
+fp32 passes done (79s); folding check 3.53e-05, forward vs clean_pass 1.81e-05
+kb=16 vb=16: 384 sequences x 256 positions; exported argmax equals hardware argmax at 98304/98304 positions
+kb=8 vb=8: 384 sequences x 256 positions; exported argmax equals hardware argmax at 98304/98304 positions
+
+vs_fp32_reference: 384 sequences x 256 positions
+system                                              KL bits                         TV           argmax agreement
+W_fp4_weights_only                  0.2466 [0.2431, 0.2504]    0.1808 [0.1794, 0.1822]    0.7768 [0.7737, 0.7799]
+Aq_int8_activations_only       0.004121 [0.004062, 0.004177] 0.02246 [0.02226, 0.02264]    0.9696 [0.9686, 0.9707]
+WA_emulated_C                       0.2522 [0.2489, 0.2557]    0.1831 [0.1816, 0.1846]    0.7741 [0.7708, 0.7773]
+WAK_emulated_D                      0.2631 [0.2594, 0.2669]    0.1868 [0.1853, 0.1883]    0.7696 [0.7664, 0.7727]
+K_int8_cache_only              0.006378 [0.006193, 0.006582] 0.02532 [0.02504, 0.02561]    0.9675 [0.9662, 0.9686]
+golden_C_k16_v16                     0.252 [0.2484, 0.2557]     0.183 [0.1815, 0.1844]     0.7743 [0.771, 0.7776]
+golden_D_k8_v8                      0.2642 [0.2607, 0.2676]    0.1872 [0.1858, 0.1887]    0.7697 [0.7664, 0.7729]
+
+validation: 384 sequences x 256 positions
+system                                              KL bits                         TV           argmax agreement
+golden_C_vs_WA_emulated_C      0.007554 [0.007468, 0.007645] 0.03165 [0.03142, 0.03188]    0.9557 [0.9544, 0.9571]
+golden_D_vs_WAK_emulated_D       0.01845 [0.01809, 0.01884] 0.04687 [0.04649, 0.04726]     0.937 [0.9353, 0.9386]
+golden_C_vs_golden_D              0.0208 [0.02033, 0.02129]  0.04936 [0.04893, 0.0498]    0.9352 [0.9335, 0.9368]
+
+checks: {
+ "folded_unquantized_weights_max_abs_logit_diff": 3.528594970703125e-05,
+ "forward_vs_clean_pass_max_abs_logit_diff": 1.811981201171875e-05,
+ "saved_B_fp32_int8_kl": 0.006377744022756815,
+ "saved_C_kl": 0.2519754469394684,
+ "saved_D_kl": 0.264233261346817,
+ "saved_D_vs_C_kl": 0.020802108570933342,
+ "fp4_weight_relative_squared_error": {
+  "wq": 0.00845709176926601,
+  "wk": 0.008798765243023466,
+  "wv": 0.008982640035575928,
+  "wo": 0.008983073069117064,
+  "w1": 0.008994057676661747,
+  "w3": 0.00892612544727295,
+  "w2": 0.00889128362237676,
+  "emb": 0.010803819669934708
+ }
+}
+runtime 196.5 s
+
+real	3m18.918s
+user	5m11.081s
+sys	1m12.358s
+

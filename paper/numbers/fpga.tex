@@ -1,0 +1,137 @@
+% FPGA case-study numbers, 2026-12-11. Same values as results/fpga/fpga_numbers.json and fpga_table.csv (written together).
+% ACCEL = frozen accelerator repository (commit 642fc49); CLONE = ../neural-reflex-fpga (same commit); bare paths are relative to es250_kv/.
+% Percent macros hold the number only (write \FpgaLutsPct\%). Intervals are 95% bootstrap intervals over sequences.
+
+% ---- resources and timing
+\newcommand{\FpgaDevice}{xc7a75tfgg484-1} % device; synthesis/implementation report; ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:8
+\newcommand{\FpgaLuts}{40{,}058} % luts: LUTs; synthesis/implementation report; ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:35
+\newcommand{\FpgaLutsAvail}{47{,}200} % luts_available: LUTs; synthesis/implementation report; ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:35
+\newcommand{\FpgaLutsPct}{84.9} % luts_pct: %; synthesis/implementation report; ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:35
+\newcommand{\FpgaFfs}{41{,}915} % flip_flops: flip-flops; synthesis/implementation report; ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:40
+\newcommand{\FpgaFfsPct}{44.4} % flip_flops_pct: %; synthesis/implementation report; ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:40
+\newcommand{\FpgaSlicesPct}{88.5} % slices_pct: %; synthesis/implementation report; ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:74
+\newcommand{\FpgaBramTiles}{82} % bram_tiles: block-RAM tiles (36 kb); synthesis/implementation report; ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:106
+\newcommand{\FpgaBramAvail}{105} % bram_tiles_available: block-RAM tiles; synthesis/implementation report; ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:106
+\newcommand{\FpgaBramPct}{78.1} % bram_pct: %; synthesis/implementation report; ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:106
+\newcommand{\FpgaRambThirtySix}{74} % ramb36: RAMB36E1; synthesis/implementation report; ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:107
+\newcommand{\FpgaRambEighteen}{16} % ramb18: RAMB18E1; synthesis/implementation report; ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:109
+\newcommand{\FpgaDsp}{152} % dsp: DSP48E1; synthesis/implementation report; ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:121
+\newcommand{\FpgaDspAvail}{180} % dsp_available: DSP48E1; synthesis/implementation report; ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:121
+\newcommand{\FpgaDspPct}{84.4} % dsp_pct: %; synthesis/implementation report; ACCEL/xem7310/bitstreams/llama_xem7310_top.utilization.rpt:121
+\newcommand{\FpgaClkPeriodNs}{7.5} % kernel_clock_period_ns: ns; synthesis/implementation report; CLONE/xem7310/bitstreams/llama_xem7310_top.timing.rpt:156
+\newcommand{\FpgaClkMhz}{133.33} % kernel_clock_mhz: MHz; synthesis/implementation report; CLONE/xem7310/bitstreams/llama_xem7310_top.timing.rpt:156
+\newcommand{\FpgaWnsNs}{0.046} % worst_setup_slack_ns: ns; synthesis/implementation report; CLONE/xem7310/bitstreams/llama_xem7310_top.timing.rpt:171
+\newcommand{\FpgaWhsNs}{0.024} % worst_hold_slack_ns: ns; synthesis/implementation report; CLONE/xem7310/bitstreams/llama_xem7310_top.timing.rpt:171
+
+% ---- storage
+\newcommand{\FpgaWeightBits}{4.5} % weight_bits_per_weight: bits/weight; accelerator source code (exact count); ACCEL/llama/fp4/convert.py:5-10
+\newcommand{\FpgaWeightCompression}{7.11} % weight_compression_vs_fp32: x; accelerator source code (exact count); ACCEL/llama/fp4/convert.py:5-10
+\newcommand{\FpgaRomBits}{1{,}253{,}376} % weight_rom_bits: bits; accelerator source code (exact count); ACCEL/llama/fp4/convert.py:126,153-156
+\newcommand{\FpgaRomKb}{156.7} % weight_rom_kilobytes: kB; accelerator source code (exact count); ACCEL/llama/fp4/convert.py:126
+\newcommand{\FpgaRomWeightSlots}{278{,}528} % weight_slots_in_rom: weights; accelerator source code (exact count); ACCEL/llama/fp4/convert.py:99-126
+\newcommand{\FpgaModelParams}{260{,}032} % model_parameters: parameters; accelerator source code (exact count); ACCEL/llama/fp4/convert.py:45-57
+\newcommand{\FpgaRomBitsPerParam}{4.82} % weight_rom_bits_per_model_parameter: bits/parameter; analytical estimate; ACCEL/llama/fp4/convert.py:99-126
+\newcommand{\FpgaRomCompression}{6.64} % weight_rom_compression_vs_fp32_checkpoint: x; analytical estimate; ACCEL/llama/fp4/convert.py:99-126
+\newcommand{\FpgaSideTableBits}{81{,}088} % side_table_bits: bits; accelerator source code (exact count); ACCEL/llama/fp4/convert.py:157-165
+\newcommand{\FpgaCachePayloadBits}{8} % cache_payload_bits: bits/number; accelerator source code (exact count); ACCEL/xem7310/fp4/llama_fp4.cpp:171-174,431-448
+\newcommand{\FpgaCacheExpBits}{8} % cache_exponent_bits_per_group: bits per 8 numbers; accelerator source code (exact count); ACCEL/xem7310/fp4/llama_fp4.cpp:443-448
+\newcommand{\FpgaCacheBits}{9} % cache_bits_per_number: bits/number; accelerator source code (exact count); ACCEL/xem7310/fp4/llama_fp4.cpp:171-174
+\newcommand{\FpgaCacheCompression}{3.56} % cache_compression_vs_fp32: x; accelerator source code (exact count); ACCEL/xem7310/fp4/llama_fp4.cpp:171-174
+\newcommand{\FpgaCacheCompressionNominal}{4} % cache_compression_nominal: x; accelerator source code (exact count); ACCEL/xem7310/fp4/llama_fp4.cpp:171-174
+\newcommand{\FpgaCacheRowBits}{288} % cache_row_bits: bits; accelerator source code (exact count); ACCEL/xem7310/fp4/llama_fp4.cpp:171-174
+\newcommand{\FpgaCacheNumbersPerPos}{320} % cache_numbers_per_position: numbers; accelerator source code (exact count); ACCEL/xem7310/fp4/llama_fp4.h:10-13
+\newcommand{\FpgaCacheBitsPerPos}{2{,}880} % cache_bits_per_position: bits; accelerator source code (exact count); ACCEL/xem7310/fp4/llama_fp4.cpp:171-174
+\newcommand{\FpgaCacheBytesPerPos}{360} % cache_bytes_per_position: bytes; accelerator source code (exact count); ACCEL/xem7310/fp4/llama_fp4.cpp:171-174
+\newcommand{\FpgaCachePositions}{256} % cache_positions_on_chip: positions; accelerator source code (exact count); ACCEL/xem7310/fp4/llama_fp4.h:16
+\newcommand{\FpgaCacheBitsTotal}{737{,}280} % cache_bits_total: bits; accelerator source code (exact count); ACCEL/xem7310/fp4/llama_fp4.cpp:171-174
+\newcommand{\FpgaCacheBitsTotalFp}{2{,}621{,}440} % cache_bits_total_fp32: bits; analytical estimate; ACCEL/xem7310/fp4/llama_fp4.h:10-16
+\newcommand{\FpgaTokenIdBits}{9} % token_id_bits_per_position: bits; accelerator source code (exact count); ACCEL/xem7310/fp4/llama_fp4.h:15
+\newcommand{\FpgaCacheTiles}{24} % cache_bram_tiles: block-RAM tiles; analytical estimate; results/fpga_hw/hardware.json:analytic.cache_tiles_built
+\newcommand{\FpgaCacheBramBits}{884{,}736} % cache_bram_bits_allocated: bits; analytical estimate; results/fpga_hw/hardware.json:analytic.cache_ramb36_built,cache_ramb18_built
+\newcommand{\FpgaCacheBramSharePct}{29} % cache_share_of_used_bram_pct: %; analytical estimate; results/fpga_hw/hardware.json:analytic.cache_share_of_used_bram
+\newcommand{\FpgaNonCacheTiles}{58} % non_cache_bram_tiles: block-RAM tiles; analytical estimate; results/fpga_hw/hardware.json:analytic.non_cache_tiles
+\newcommand{\FpgaCacheTilesFp}{87} % fp32_cache_bram_tiles: block-RAM tiles; analytical estimate; results/fpga_hw/hardware.json:formats[fp32].cache_tiles_256
+\newcommand{\FpgaCacheTilesHalf}{45} % fp16_cache_bram_tiles: block-RAM tiles; analytical estimate; results/fpga_hw/hardware.json:formats[fp16].cache_tiles_256
+\newcommand{\FpgaPositionsFreeBram}{601} % positions_int8_in_free_bram: positions; analytical estimate; results/fpga_hw/hardware.json:formats[int8 (built)].positions_in_all_free_bram
+\newcommand{\FpgaCacheEntropyKeys}{6.34} % cache_entropy_keys_bits: bits/number; software simulation (golden model); results/fpga_golden/cache_dump_stats.json:k.entropy_coded_bits_per_element
+\newcommand{\FpgaCacheEntropyValues}{7.53} % cache_entropy_values_bits: bits/number; software simulation (golden model); results/fpga_golden/cache_dump_stats.json:v.entropy_coded_bits_per_element
+\newcommand{\FpgaCacheEntropyMean}{6.93} % cache_entropy_mean_bits: bits/number; software simulation (golden model); results/fpga_golden/cache_dump_stats.json:k,v.entropy_coded_bits_per_element
+\newcommand{\FpgaCacheExpEntropyKeys}{1.15} % cache_exponent_entropy_keys_bits: bits per 8-bit exponent; software simulation (golden model); results/fpga_golden/cache_dump_stats.json:k.exponent_entropy_bits
+\newcommand{\FpgaCacheExpEntropyValues}{1.25} % cache_exponent_entropy_values_bits: bits per 8-bit exponent; software simulation (golden model); results/fpga_golden/cache_dump_stats.json:v.exponent_entropy_bits
+
+% ---- predictive quality
+\newcommand{\FpgaKlCacheOnly}{0.00638} % cache_only_kl: bits/token [0.006192, 0.006572]; software simulation (fp32 model); results/fpga_golden/summary_natlong.json:summary.B_fp32_int8.kl
+\newcommand{\FpgaTvCacheOnly}{0.025} % cache_only_tv [0.02503, 0.0256]; software simulation (fp32 model); results/fpga_golden/summary_natlong.json:summary.B_fp32_int8.tv
+\newcommand{\FpgaAgreeCacheOnly}{96.7} % cache_only_agree: % [96.63, 96.87]; software simulation (fp32 model); results/fpga_golden/summary_natlong.json:summary.B_fp32_int8.agree
+\newcommand{\FpgaKlWeightOnly}{0.247} % weight_only_kl: bits/token [0.2431, 0.2504]; software simulation (fp32 model); results/fpga/decomp_natlong.json:vs_fp32_reference.W_fp4_weights_only.kl
+\newcommand{\FpgaTvWeightOnly}{0.181} % weight_only_tv [0.1794, 0.1822]; software simulation (fp32 model); results/fpga/decomp_natlong.json:vs_fp32_reference.W_fp4_weights_only.tv
+\newcommand{\FpgaAgreeWeightOnly}{77.7} % weight_only_agree: % [77.37, 77.99]; software simulation (fp32 model); results/fpga/decomp_natlong.json:vs_fp32_reference.W_fp4_weights_only.agree
+\newcommand{\FpgaKlActOnly}{0.00412} % activation_only_kl: bits/token [0.004062, 0.004177]; software simulation (fp32 model); results/fpga/decomp_natlong.json:vs_fp32_reference.Aq_int8_activations_only.kl
+\newcommand{\FpgaTvActOnly}{0.022} % activation_only_tv [0.02226, 0.02264]; software simulation (fp32 model); results/fpga/decomp_natlong.json:vs_fp32_reference.Aq_int8_activations_only.tv
+\newcommand{\FpgaAgreeActOnly}{97.0} % activation_only_agree: % [96.86, 97.07]; software simulation (fp32 model); results/fpga/decomp_natlong.json:vs_fp32_reference.Aq_int8_activations_only.agree
+\newcommand{\FpgaKlWeightAct}{0.252} % weights_and_activations_kl: bits/token [0.2482, 0.2555]; software simulation (golden model); results/fpga_golden/summary_natlong.json:summary.D_fp4_k16_v16.kl
+\newcommand{\FpgaTvWeightAct}{0.183} % weights_and_activations_tv [0.1815, 0.1844]; software simulation (golden model); results/fpga_golden/summary_natlong.json:summary.D_fp4_k16_v16.tv
+\newcommand{\FpgaAgreeWeightAct}{77.4} % weights_and_activations_agree: % [77.09, 77.74]; software simulation (golden model); results/fpga_golden/summary_natlong.json:summary.D_fp4_k16_v16.agree
+\newcommand{\FpgaKlCombined}{0.264} % combined_kl: bits/token [0.2605, 0.2679]; software simulation (golden model); results/fpga_golden/summary_natlong.json:summary.D_fp4_k8_v8.kl
+\newcommand{\FpgaTvCombined}{0.187} % combined_tv [0.1857, 0.1886]; software simulation (golden model); results/fpga_golden/summary_natlong.json:summary.D_fp4_k8_v8.tv
+\newcommand{\FpgaAgreeCombined}{77.0} % combined_agree: % [76.66, 77.3]; software simulation (golden model); results/fpga_golden/summary_natlong.json:summary.D_fp4_k8_v8.agree
+\newcommand{\FpgaLogLossCombined}{0.263} % combined_logloss_increase: bits/token [0.2567, 0.2698]; software simulation (golden model); results/fpga_golden/summary_natlong.json:summary.D_fp4_k8_v8.dll
+\newcommand{\FpgaKlCombinedModelSamples}{0.253} % combined_kl_model: bits/token [0.2491, 0.2584]; software simulation (golden model); results/fpga_golden/summary_model.json:summary.D_fp4_k8_v8.kl
+\newcommand{\FpgaKlCombinedGreedy}{0.204} % combined_kl_greedy: bits/token [0.1986, 0.2093]; software simulation (golden model); results/fpga_golden/summary_greedy.json:summary.D_fp4_k8_v8.kl
+\newcommand{\FpgaKlEmuVsGoldenC}{0.00755} % emulation_vs_golden_c_kl: bits/token [0.007468, 0.007645]; software simulation (fp32 model); results/fpga/decomp_natlong.json:validation.golden_C_vs_WA_emulated_C.kl
+\newcommand{\FpgaAgreeEmuVsGoldenC}{95.6} % emulation_vs_golden_c_agree: %; software simulation (fp32 model); results/fpga/decomp_natlong.json:validation.golden_C_vs_WA_emulated_C.agree
+\newcommand{\FpgaKlEmuC}{0.252} % emulated_c_kl: bits/token; software simulation (fp32 model); results/fpga/decomp_natlong.json:vs_fp32_reference.WA_emulated_C.kl
+\newcommand{\FpgaKlEmuD}{0.263} % emulated_d_kl: bits/token; software simulation (fp32 model); results/fpga/decomp_natlong.json:vs_fp32_reference.WAK_emulated_D.kl
+\newcommand{\FpgaKlFloor}{0.00675} % golden_rounding_floor_kl: bits/token [0.006675, 0.00683]; software simulation (golden model); results/fpga_golden/summary_natlong.json:summary.DvsC_fp4_k20_v20.kl
+\newcommand{\FpgaAgreeFloor}{95.9} % golden_rounding_floor_agree: %; software simulation (golden model); results/fpga_golden/summary_natlong.json:summary.DvsC_fp4_k20_v20.agree
+\newcommand{\FpgaKlCacheInGolden}{0.0208} % cache_inside_golden_kl: bits/token [0.02031, 0.0213]; software simulation (golden model); results/fpga_golden/summary_natlong.json:summary.DvsC_fp4_k8_v8.kl
+\newcommand{\FpgaKlKeysEightValuesFour}{0.276} % keys8_values4_kl: bits/token [0.2726, 0.2802]; software simulation (golden model); results/fpga_golden/summary_natlong.json:summary.D_fp4_k8_v4.kl
+\newcommand{\FpgaWeightSharePct}{93} % weight_only_share_of_combined_pct: %; analytical estimate; results/fpga/decomp_natlong.json:vs_fp32_reference.W_fp4_weights_only.kl / results/fpga_golden/summary_natlong.json:summary.D_fp4_k8_v8.kl
+\newcommand{\FpgaKlCacheIncrement}{0.012} % cache_increment_kl: bits/token; analytical estimate; results/fpga_golden/summary_natlong.json:summary.D_fp4_k8_v8.kl - results/fpga_golden/summary_natlong.json:summary.D_fp4_k16_v16.kl
+\newcommand{\FpgaCacheIncrementPct}{4.6} % cache_increment_share_pct: %; analytical estimate; results/fpga_golden/summary_natlong.json:summary
+\newcommand{\FpgaKlSumSingle}{0.257} % sum_single_factor_kl: bits/token; analytical estimate; results/fpga_golden/summary_natlong.json:summary.B_fp32_int8.kl + results/fpga/decomp_natlong.json:vs_fp32_reference.W_fp4_weights_only.kl + results/fpga/decomp_natlong.json:vs_fp32_reference.Aq_int8_activations_only.kl
+\newcommand{\FpgaWeightRelErr}{0.0091} % fp4_weight_relative_squared_error; software simulation (fp32 model); results/fpga/decomp_natlong.json:checks.fp4_weight_relative_squared_error
+
+% ---- claims
+\newcommand{\FpgaAgreeAuthors}{85.3} % authors_agreement_pct: %; stated in the original accelerator README, not reproduced; ACCEL/README.md:53
+\newcommand{\FpgaAgreeEightPrompts}{78.7} % agreement_8_prompts_pct: %; software simulation (golden model); docs/RESULTS.md:53; recounted 2026-12-11 from build/ref_out/{s260K,tok/c260_*}.{prompt,argmax} with build/fp4_eval tf (8-bit cache)
+\newcommand{\FpgaAgreeEightPromptsNum}{1{,}388} % agreement_8_prompts_agree: positions; software simulation (golden model); docs/RESULTS.md:53; recount 2026-12-11
+\newcommand{\FpgaAgreeEightPromptsDen}{1{,}763} % agreement_8_prompts_total: positions; software simulation (golden model); docs/RESULTS.md:53; recount 2026-12-11
+\newcommand{\FpgaAgreeGreedy}{81.4} % agreement_greedy_pct: % [80.89, 81.94]; software simulation (golden model); results/fpga_golden/summary_greedy.json:summary.D_fp4_k8_v8.agree
+\newcommand{\FpgaAgreeModelSamples}{79.0} % agreement_model_pct: % [78.59, 79.38]; software simulation (golden model); results/fpga_golden/summary_model.json:summary.D_fp4_k8_v8.agree
+\newcommand{\FpgaGoldenPositions}{2{,}022} % golden_positions_reproduced: positions; software simulation (golden model); docs/RESULTS.md:45; re-run 2026-12-11: build/fp4_eval golden ACCEL/xem7310/fp4/golden -> PASS
+\newcommand{\FpgaTokPerSec}{13{,}333} % tokens_per_second: tokens/s; stated in the original accelerator README, not reproduced; ACCEL/xem7310/README.md:16
+\newcommand{\FpgaTokPerSecStream}{9{,}053} % tokens_per_second_usb_stream: tokens/s; stated in the original accelerator README, not reproduced; ACCEL/xem7310/README.md:17
+\newcommand{\FpgaCyclesPerToken}{10{,}000} % cycles_per_token: cycles; stated in the original accelerator README, not reproduced; ACCEL/xem7310/README.md:15
+\newcommand{\FpgaTokPerSecCheck}{13{,}333} % tokens_per_second_from_clock: tokens/s; analytical estimate; CLONE/xem7310/bitstreams/llama_xem7310_top.timing.rpt:156 / ACCEL/xem7310/README.md:15
+
+% ---- memory traffic per generated token
+\newcommand{\FpgaCacheRowsReadAvg}{1{,}285} % cache_rows_read_avg: rows/token; analytical estimate; ACCEL/xem7310/fp4/llama_fp4.cpp:491-512,536-570 (pass A reads one key row, pass C one value row per clock, II = 1); results/fpga_hw/hardware.json:analytic
+\newcommand{\FpgaCacheReadBitsAvg}{370{,}080} % cache_read_bits_avg: bits/token; analytical estimate; ACCEL/xem7310/fp4/llama_fp4.cpp:491-512,536-570 (pass A reads one key row, pass C one value row per clock, II = 1); results/fpga_hw/hardware.json:analytic
+\newcommand{\FpgaCacheReadKbAvg}{46.3} % cache_read_kilobytes_avg: kB/token; analytical estimate; ACCEL/xem7310/fp4/llama_fp4.cpp:491-512,536-570 (pass A reads one key row, pass C one value row per clock, II = 1); results/fpga_hw/hardware.json:analytic
+\newcommand{\FpgaCacheReadKbLast}{92.2} % cache_read_kilobytes_last: kB/token; analytical estimate; ACCEL/xem7310/fp4/llama_fp4.cpp:491-512,536-570 (pass A reads one key row, pass C one value row per clock, II = 1); results/fpga_hw/hardware.json:analytic
+\newcommand{\FpgaCacheReadKbAvgFp}{164.5} % cache_read_kilobytes_avg_fp32: kB/token; analytical estimate; ACCEL/xem7310/fp4/llama_fp4.cpp:491-512,536-570 (pass A reads one key row, pass C one value row per clock, II = 1); results/fpga_hw/hardware.json:analytic
+\newcommand{\FpgaCacheWriteBits}{2{,}880} % cache_write_bits: bits/token; analytical estimate; ACCEL/xem7310/fp4/llama_fp4.cpp:449-459
+\newcommand{\FpgaRomReadBits}{1{,}253{,}664} % weight_rom_read_bits: bits/token; analytical estimate; ACCEL/xem7310/fp4/llama_fp4.cpp:594-609,365-376
+\newcommand{\FpgaRomReadKb}{156.7} % weight_rom_read_kilobytes: kB/token; analytical estimate; ACCEL/xem7310/fp4/llama_fp4.cpp:594-609
+\newcommand{\FpgaTrafficKbAvg}{203} % memory_traffic_kilobytes_avg: kB/token; analytical estimate; ACCEL/xem7310/fp4/llama_fp4.cpp:586-610
+\newcommand{\FpgaCacheTrafficSharePct}{23} % cache_share_of_traffic_avg_pct: %; analytical estimate; ACCEL/xem7310/fp4/llama_fp4.cpp:586-610
+\newcommand{\FpgaCacheTrafficShareLastPct}{37} % cache_share_of_traffic_last_pct: %; analytical estimate; ACCEL/xem7310/fp4/llama_fp4.cpp:586-610
+\newcommand{\FpgaScanCyclePct}{13} % attention_scan_share_of_cycles_pct: %; analytical estimate; results/fpga_hw/hardware.json:analytic.scan_share_of_reported_cycles
+\newcommand{\FpgaCacheReadGbps}{4.9} % cache_read_rate_avg_gbps: Gb/s; analytical estimate; results/fpga_hw/hardware.json:analytic.cache_read_rate_average_bits_per_s
+\newcommand{\FpgaCacheReadPeakGbps}{38.4} % cache_read_rate_peak_gbps: Gb/s; analytical estimate; results/fpga_hw/hardware.json:analytic.cache_read_rate_peak_bits_per_s
+
+% ---- reconstruction (dequantization) complexity
+\newcommand{\FpgaDequantMultPerCacheNumber}{0} % dequant_multipliers_per_cache_number: multipliers; accelerator source code (exact count); ACCEL/xem7310/fp4/llama_fp4.cpp:506-508,560-565
+\newcommand{\FpgaDequantShiftsPerRow}{8} % dequant_shifts_per_cache_row_read: barrel shifts per row read; accelerator source code (exact count); ACCEL/xem7310/fp4/llama_fp4.cpp:506-508,562-564
+\newcommand{\FpgaDequantFloatOpsPerOutput}{2} % dequant_float_ops_per_attention_output: float operations per output number; accelerator source code (exact count); ACCEL/xem7310/fp4/llama_fp4.cpp:582
+\newcommand{\FpgaWeightDecodeMultPerBlock}{1} % weight_decode_multiplies_per_block: multiplies per 16 weights; accelerator source code (exact count); ACCEL/xem7310/fp4/llama_fp4.cpp:148-158,221-223
+
+% ---- cache formats at equal KL
+\newcommand{\FpgaBitsKlTenthIntPowTwoPerHead}{6.9} % bits_for_kl_0.1_pow2:g8: stored bits/number; software simulation (fp32 model); results/tiny/index_natlong.json:pow2:g8 family, KV|oneshot|cur0
+\newcommand{\FpgaBitsKlHundredthIntPowTwoPerHead}{8.4} % bits_for_kl_0.01_pow2:g8: stored bits/number; software simulation (fp32 model); results/tiny/index_natlong.json:pow2:g8 family, KV|oneshot|cur0
+\newcommand{\FpgaBitsKlTenthIntOffsetScalePerRow}{6.4} % bits_for_kl_0.1_minmax:g32: stored bits/number; software simulation (fp32 model); results/tiny/index_natlong.json:minmax:g32 family, KV|oneshot|cur0
+\newcommand{\FpgaBitsKlHundredthIntOffsetScalePerRow}{$>$7} % bits_for_kl_0.01_minmax:g32: stored bits/number; software simulation (fp32 model); results/tiny/index_natlong.json:minmax:g32 family, KV|oneshot|cur0
+\newcommand{\FpgaBitsKlTenthLloydMaxPerChannel}{4.4} % bits_for_kl_0.1_lloyd: stored bits/number; software simulation (fp32 model); results/tiny/index_natlong.json:lloyd family, KV|oneshot|cur0
+\newcommand{\FpgaBitsKlHundredthLloydMaxPerChannel}{$>$6} % bits_for_kl_0.01_lloyd: stored bits/number; software simulation (fp32 model); results/tiny/index_natlong.json:lloyd family, KV|oneshot|cur0
+\newcommand{\FpgaKlIntEightOnce}{0.0039} % int8_format_kl_once: bits/token; software simulation (fp32 model); results/tiny/index_natlong.json:pow2:8:g8|KV|oneshot|cur0|all|post.kl

@@ -1,0 +1,18 @@
+# Analysis, tables and figures (CPU only). Versions of the machine that produced the committed
+# tables and figures (Python 3.12).
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+matplotlib==3.11.2
+
+# Experiments. The GPU runs used Python 3.10, torch 2.7.0 (CUDA build of the instance image) and
+# transformers 5.20.2; the CPU runs (stories260K, estimator validation, synthetic control) used
+# torch 2.15.0 and transformers 5.24.1. Install the torch build that matches your CUDA version.
+torch>=2.7
+transformers>=5.20,<6
+datasets>=5.0
+huggingface_hub>=2.0
+pyarrow>=20
+safetensors
+accelerate
+pillow

@@ -1,0 +1,46 @@
+# SHA-256 of the files taken from the accelerator repository, commit 642fc49d38acdd6f85c4d0eb973c7dc8ba423775.
+# Paths are relative to this directory (fpga/) and equal the paths in that repository, except ORIGINAL_README.md,
+# which is its top-level README.md. Thirty files are byte-for-byte copies. Five files were redacted (an account name,
+# a host name and a server alias; see README.md, section Redactions): the hashes below are those of the redacted
+# files, and the hashes of the original files are:
+#   7c8fd692e401d75f5cfeddb848dc3284cd9497b41c6e9669fe3949b0e5e5a284  ORIGINAL_README.md
+#   637cdd1ed208ccd3a4556da4fb1a227f5d24dd1f803c6203449b4576d6b86664  xem7310/README.md
+#   f83042c56dd6d11abc6283614d19feaf37542131c3d2b41f7e85a3ce9ea822d4  xem7310/bitstreams/llama_xem7310_top.timing.rpt
+#   8b4368fb4e5e0178d1b2abb74b258dcbc42e447dd2fde125f87d39b5de3beb5d  xem7310/bitstreams/llama_xem7310_top.utilization.rpt
+#   a0303c5d5b1a3aedfbee1942b494190725a3e60a7b6b8552a02b30cae138ecf4  xem7310/build.tcl
+# Check from fpga/:  sha256sum -c SHA256SUMS
+6663a1707a9c3a6bcf2100c5cc2cd68db9cff1a62c5034514608ada6c481597f  ORIGINAL_README.md
+d9e9a55a95d509d252cf73c48e7c581be304dc0632fca8be47c415a4ad556c09  llama/fp4/convert.py
+ece5489c68e3060bc3700587e62bb7110043090a2687e009e2263ecbc1741f83  llama/ref/ref_dump.c
+a05d402e74c2dbb7908a3a7205266cf612cb5fca8dde3e732ff0380d30364f8f  xem7310/README.md
+75b82be478762bc54a9dfe687b0dc994e5d332c8e64368ca42bdca0a3e9f6db3  xem7310/bitstreams/llama_xem7310_top.timing.rpt
+1997b8f4f88f4f3875ff8168e2c11671b02204c6cabb5faa8cb9cb5eeae68147  xem7310/bitstreams/llama_xem7310_top.utilization.rpt
+c293851bf50864a1542e15bb1628d422de6bd22b8cafe29fe1df9f0df25807f9  xem7310/build.tcl
+1a17a1b5e952c6c2a144d69ac5c0f93bad8eab23cef55ec451ef0e27578e65b0  xem7310/constraints/llama_xem7310.xdc
+e286222c229ec73b1bc520d88583191572ae0cbbaa66ea68053994a5e50ac87a  xem7310/fp4/golden/c260_1.prompt.txt
+816c2d0a41863b12cba04f78e63c28e554abb62ff26793ee1021cad1da6eeb5e  xem7310/fp4/golden/c260_1.tokens
+27684fcbd6a350fb2e926b667dd97726edbedb4274b3f9bc67454e6bc9c4aa0c  xem7310/fp4/golden/c260_2.prompt.txt
+b6ece7326e217ff1f10b3cfdf77efee19146f03db5d68f211a86a3799ab59510  xem7310/fp4/golden/c260_2.tokens
+e47b84dccf5fab0cad4dcf6eae4d96d16d5d55961c4f48eb79f41da03f766ea5  xem7310/fp4/golden/c260_3.prompt.txt
+c20ce4d8ed5236c8b182b071f8f9935963f5666290e1009cbc23108b394fe506  xem7310/fp4/golden/c260_3.tokens
+9fb5cadae08bd94593a679df3db5343358d3caa571c0314e631b6e3cf7ccef31  xem7310/fp4/golden/c260_4.prompt.txt
+a45c9fa10fbc6631140f35377b74d601a43caf9654bf9026e6289fcc4abac194  xem7310/fp4/golden/c260_4.tokens
+f609540c940e41ffc11d00e819a5473769f58899fd186cb7fcf969fdc2b3a705  xem7310/fp4/golden/c260_5.prompt.txt
+d33ffa019e95bbc9e25686af93f54c1aa45b6222ac3b82c2b88397cb59a34700  xem7310/fp4/golden/c260_5.tokens
+b7ac4b69a9e55b94fc13bf828bd69fb112397fc2fdc6bb602a411f1db4d108b6  xem7310/fp4/golden/c260_6.prompt.txt
+f8b5d4d4b2b07f0c23aa2db7fa29a484aa824ac20555509ac98222143e5fadaf  xem7310/fp4/golden/c260_6.tokens
+ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb  xem7310/fp4/golden/c260_7.prompt.txt
+4178814b1045df631b275656368bda045c5a7550eac6cd6e59ba054bf825902b  xem7310/fp4/golden/c260_7.tokens
+e286222c229ec73b1bc520d88583191572ae0cbbaa66ea68053994a5e50ac87a  xem7310/fp4/golden/s260K.prompt.txt
+816c2d0a41863b12cba04f78e63c28e554abb62ff26793ee1021cad1da6eeb5e  xem7310/fp4/golden/s260K.tokens
+49bf512e8ecac63d20268c8af32af16ab25d33dede2636dd12fd9191213968ce  xem7310/fp4/llama_fp4.cpp
+877944dada0d24cf1eff163902653877033b75218f0528ed41d2ecf5ad242567  xem7310/fp4/llama_fp4.h
+6f03068937d8768727afdfe7f6b84ee242334d6940176857787bc78b267e2a73  xem7310/fp4/model_rom.h
+a092f5c3f105da0b3fb471b7d4cb1d652f1c72cb8fd4f93fb5ce8a5084ec0ff9  xem7310/fp4/run_hls.tcl
+c16185eb8f9bd36c07f60c2bbcf4b8de4e6c8db0a3b1d693e964c6e48416faae  xem7310/fp4/tb_fp4.cpp
+037cb335abb25d1fa9e8ecae30ed2a3a8ace9302862ebcdc05d51a6bbb10c312  xem7310/fp4/tok512.bin
+b3b6a8ea99bfe641054e649be09d5cca29c178cd7161c5bc6f253540e2e2b6ae  xem7310/fp4/xllama_fp4_hw.h
+032f27e1f2e1593d78fd3b7105ca5c73f24aed78d430bf03677c6222dcf3e591  xem7310/host/fp4_ok_host.py
+c2c7671100f05ebe97fa1f0bda66531aae13e03fc26dc0022e85962981c2c7d7  xem7310/rtl/fp_cmd_proc.sv
+69a88e134d725eb42aa83928da0ee0ce2cb1748a14e3bd49b325495fa7f5a149  xem7310/rtl/llama_xem7310_top.sv
+d90be5b83bda6c215da2cdb8586a24885454092e56d71a723b20ded31db845f1  xem7310/rtl/tb_fp_cmd_proc.sv

@@ -1,0 +1,1337 @@
+{
+ "model": "openai-community/gpt2",
+ "vocab": 50257,
+ "n_layers": 12,
+ "n_heads": 12,
+ "head_dim": 64,
+ "numbers_per_token": 18432,
+ "positions": [
+  0,
+  1,
+  2,
+  7,
+  31,
+  127,
+  255,
+  511,
+  1023
+ ],
+ "windows": 64,
+ "corpus_tokens": 286177,
+ "configs": {
+  "none": {
+   "0": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "2": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "7": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "31": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "127": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "255": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "511": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1023": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   }
+  },
+  "fp16": {
+   "0": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "2": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "7": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "31": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "127": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "255": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "511": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1023": {
+    "bits": 16.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   }
+  },
+  "fp8": {
+   "0": {
+    "bits": 8.125,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1": {
+    "bits": 8.125,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "2": {
+    "bits": 8.125,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "7": {
+    "bits": 8.125,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "31": {
+    "bits": 8.125,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "127": {
+    "bits": 8.125,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "255": {
+    "bits": 8.125,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "511": {
+    "bits": 8.125,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1023": {
+    "bits": 8.125,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   }
+  },
+  "int:8:32": {
+   "0": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "2": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "7": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "31": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "127": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "255": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "511": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1023": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   }
+  },
+  "int:6:32": {
+   "0": {
+    "bits": 7.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1": {
+    "bits": 7.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "2": {
+    "bits": 7.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "7": {
+    "bits": 7.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "31": {
+    "bits": 7.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "127": {
+    "bits": 7.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "255": {
+    "bits": 7.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "511": {
+    "bits": 7.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1023": {
+    "bits": 7.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   }
+  },
+  "int:4:32": {
+   "0": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "2": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "7": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "31": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "127": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "255": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "511": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1023": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   }
+  },
+  "int:3:32": {
+   "0": {
+    "bits": 4.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1": {
+    "bits": 4.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "2": {
+    "bits": 4.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "7": {
+    "bits": 4.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "31": {
+    "bits": 4.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "127": {
+    "bits": 4.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "255": {
+    "bits": 4.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "511": {
+    "bits": 4.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1023": {
+    "bits": 4.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   }
+  },
+  "int:2:32": {
+   "0": {
+    "bits": 3.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1": {
+    "bits": 3.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "2": {
+    "bits": 3.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "7": {
+    "bits": 3.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "31": {
+    "bits": 3.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "127": {
+    "bits": 3.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "255": {
+    "bits": 3.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "511": {
+    "bits": 3.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1023": {
+    "bits": 3.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   }
+  },
+  "int:1:32": {
+   "0": {
+    "bits": 2.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1": {
+    "bits": 2.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "2": {
+    "bits": 2.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "7": {
+    "bits": 2.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "31": {
+    "bits": 2.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "127": {
+    "bits": 2.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "255": {
+    "bits": 2.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "511": {
+    "bits": 2.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1023": {
+    "bits": 2.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   }
+  },
+  "pow2:8:8:per_token": {
+   "0": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "2": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "7": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "31": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "127": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "255": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "511": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1023": {
+    "bits": 9.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   }
+  },
+  "pow2:4:8:per_token": {
+   "0": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "2": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "7": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "31": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "127": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "255": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "511": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1023": {
+    "bits": 5.0,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   }
+  },
+  "mxfp4": {
+   "0": {
+    "bits": 4.25,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1": {
+    "bits": 4.25,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "2": {
+    "bits": 4.25,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "7": {
+    "bits": 4.25,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "31": {
+    "bits": 4.25,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "127": {
+    "bits": 4.25,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "255": {
+    "bits": 4.25,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "511": {
+    "bits": 4.25,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1023": {
+    "bits": 4.25,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   }
+  },
+  "e2m1:16": {
+   "0": {
+    "bits": 4.5,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1": {
+    "bits": 4.5,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "2": {
+    "bits": 4.5,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "7": {
+    "bits": 4.5,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "31": {
+    "bits": 4.5,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "127": {
+    "bits": 4.5,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "255": {
+    "bits": 4.5,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "511": {
+    "bits": 4.5,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   },
+   "1023": {
+    "bits": 4.5,
+    "distinct": 50257,
+    "colliding_tokens": 0,
+    "p_colliding": 0.0,
+    "residual_token_entropy_bits": 0.0,
+    "recovered": 64,
+    "ambiguous": 0,
+    "unmatched": 0,
+    "tokens": 64
+   }
+  }
+ },
+ "max_dev_cached_vs_table": 0.0
+}

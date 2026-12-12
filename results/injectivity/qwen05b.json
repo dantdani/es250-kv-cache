@@ -1,0 +1,548 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B",
+ "vocab": 151936,
+ "n_layers": 24,
+ "n_kv_heads": 2,
+ "head_dim": 64,
+ "numbers_per_token": 6144,
+ "log2_vocab": 17.213104219641906,
+ "configs": {
+  "none": {
+   "bits": 16.0,
+   "distinct": 151934,
+   "colliding_tokens": 4,
+   "largest_class": 2
+  },
+  "fp16": {
+   "bits": 16.0,
+   "distinct": 151934,
+   "colliding_tokens": 4,
+   "largest_class": 2
+  },
+  "fp8": {
+   "bits": 8.125,
+   "distinct": 150524,
+   "colliding_tokens": 1753,
+   "largest_class": 30
+  },
+  "int:8:32": {
+   "bits": 9.0,
+   "distinct": 149851,
+   "colliding_tokens": 2179,
+   "largest_class": 313
+  },
+  "int:6:32": {
+   "bits": 7.0,
+   "distinct": 149740,
+   "colliding_tokens": 2223,
+   "largest_class": 703
+  },
+  "int:4:32": {
+   "bits": 5.0,
+   "distinct": 149718,
+   "colliding_tokens": 2233,
+   "largest_class": 699
+  },
+  "int:3:32": {
+   "bits": 4.0,
+   "distinct": 149721,
+   "colliding_tokens": 2233,
+   "largest_class": 711
+  },
+  "int:2:32": {
+   "bits": 3.0,
+   "distinct": 149726,
+   "colliding_tokens": 2232,
+   "largest_class": 723
+  },
+  "int:1:32": {
+   "bits": 2.0,
+   "distinct": 149720,
+   "colliding_tokens": 2233,
+   "largest_class": 727
+  },
+  "pow2:8:8:per_token": {
+   "bits": 9.0,
+   "distinct": 149798,
+   "colliding_tokens": 2200,
+   "largest_class": 362
+  },
+  "pow2:4:8:per_token": {
+   "bits": 5.0,
+   "distinct": 149697,
+   "colliding_tokens": 2244,
+   "largest_class": 1608
+  },
+  "mxfp4": {
+   "bits": 4.25,
+   "distinct": 149647,
+   "colliding_tokens": 2307,
+   "largest_class": 2253
+  },
+  "e2m1:16": {
+   "bits": 4.5,
+   "distinct": 149698,
+   "colliding_tokens": 2244,
+   "largest_class": 1951
+  }
+ },
+ "corpora": {
+  "wikitext2": {
+   "tokens_for_unigram": 3077629,
+   "distinct_tokens": 40127,
+   "windows": 64,
+   "seq_len": 512,
+   "documents": 64,
+   "max_abs_dev_cached_vs_table": 0.0,
+   "configs": {
+    "none": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "fp16": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "fp8": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:8:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:6:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:4:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:3:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:2:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:1:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "pow2:8:8:per_token": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "pow2:4:8:per_token": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "mxfp4": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "e2m1:16": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    }
+   }
+  },
+  "c4": {
+   "tokens_for_unigram": 469904,
+   "distinct_tokens": 31066,
+   "windows": 64,
+   "seq_len": 512,
+   "documents": 64,
+   "max_abs_dev_cached_vs_table": 0.0,
+   "configs": {
+    "none": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "fp16": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "fp8": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:8:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:6:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:4:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:3:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:2:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:1:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "pow2:8:8:per_token": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "pow2:4:8:per_token": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "mxfp4": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "e2m1:16": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    }
+   }
+  },
+  "fineweb_edu": {
+   "tokens_for_unigram": 1061611,
+   "distinct_tokens": 39444,
+   "windows": 64,
+   "seq_len": 512,
+   "documents": 64,
+   "max_abs_dev_cached_vs_table": 0.0,
+   "configs": {
+    "none": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "fp16": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "fp8": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:8:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:6:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:4:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:3:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:2:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:1:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "pow2:8:8:per_token": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "pow2:4:8:per_token": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "mxfp4": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "e2m1:16": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    }
+   }
+  },
+  "pg19": {
+   "tokens_for_unigram": 4000000,
+   "distinct_tokens": 39804,
+   "windows": 64,
+   "seq_len": 512,
+   "documents": 64,
+   "max_abs_dev_cached_vs_table": 0.0,
+   "configs": {
+    "none": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "fp16": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "fp8": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:8:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:6:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:4:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:3:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:2:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "int:1:32": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "pow2:8:8:per_token": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "pow2:4:8:per_token": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "mxfp4": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    },
+    "e2m1:16": {
+     "p_token_in_collision_class": 0.0,
+     "residual_token_entropy_bits": 0.0,
+     "tokens": 32768,
+     "recovered": 32768,
+     "ambiguous": 0,
+     "unmatched": 0
+    }
+   }
+  }
+ },
+ "elapsed_s": 35.093560457229614
+}
