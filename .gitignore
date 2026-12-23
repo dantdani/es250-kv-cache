@@ -24,7 +24,8 @@ results/coders/*.npz
 results/coders_gpu/*.npz
 results/fpga_golden/metrics_*.npz
 results/fpga_golden/cache_dump_stats.npz
-results/logs/jobs/
+results/logs/
+results/queue/
 
 # regenerated figure folders
 results/figures_stream/

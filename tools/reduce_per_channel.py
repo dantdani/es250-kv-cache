@@ -14,7 +14,7 @@ kept per source w in (K, V):  w_var, w_distinct, w_deff, w_ac (9 lags), w_J_vasi
 kept once:                    cols, layer
 
 It also writes results/stream/smol17b/generated/quant.npz with only those distortion arrays ("...|D") of that run that
-contain non-finite entries: it is the one run in which some groups could not be coded (docs/METHODS_DEC11.md,
+contain non-finite entries: it is the one run in which some groups could not be coded (docs/METHODS.md,
 section 8), and code/make_findings.py reports the largest count of non-finite entries over these arrays.
 
     python tools/reduce_per_channel.py --full /path/to/full/results --out results

@@ -5,7 +5,7 @@ Four compact booktabs tables for the IEEE paper. Every number is read from a res
     .venv/bin/python paper/tools/make_paper_tables.py
 
 Writes  paper/tables/tab_cache.tex, tab_pred.tex, tab_est.tex, tab_fpga.tex  (tabular fragments, no float, no caption)
-Prints  the cross-checks against docs/FINDINGS_DEC11.md, docs/ESTIMATOR_AUDIT.md, docs/FPGA_CASE_STUDY.md,
+Prints  the cross-checks against docs/FINDINGS.md, docs/ESTIMATOR_AUDIT.md, docs/FPGA_CASE_STUDY.md,
         paper/numbers/*.tex and the existing tables in results/figures_{stream,pred}/tables; exit status 1 on a mismatch.
 
 Selectors (conventions of the project, not results): main dataset c4, layer group deeper, estimator vasicek, last
@@ -20,7 +20,7 @@ K = os.path.normpath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(K, "paper", "tables")
 A, P, E, FP = (os.path.join(K, "results", d) for d in ("analysis", "analysis_pred", "estimator_validation", "fpga"))
 STREAM_FIGS = os.path.join(K, "code", "make_stream_figs.py")
-FINDINGS = os.path.join(K, "docs", "FINDINGS_DEC11.md")
+FINDINGS = os.path.join(K, "docs", "FINDINGS.md")
 
 MAIN_DS, GROUP, EST, FMT = "c4", "deeper", "vasicek", "int:8:32"
 RUN, REF_CUT, B_FROM, B_TO = "fineweb_2k", 512, 4, 8

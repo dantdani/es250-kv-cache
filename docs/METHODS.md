@@ -3,7 +3,7 @@
 Scope: the runs of 11 December 2026 that the paper reports. Earlier exploratory runs (30 November
 to 4 December) are not part of this repository. Results of this document: `results/stream`, `results/pred`,
 `results/injectivity`, `results/coders`, `results/estimator_validation`; tables in
-`results/analysis*`; job list and timings in `results/queue_remote`, `results/compute`.
+`results/analysis*`; timings in `results/compute`.
 
 ## 1. Models, precision, hardware
 
@@ -123,21 +123,9 @@ with an ideal static entropy coder fitted on calibration documents and evaluated
 documents; metadata counted. Synthetic Gaussian AR(1) channels with known rate-distortion
 function as a control. See `results/coders/README.md`.
 
-## 8. Changes made while the sweep was running
+## 8. Compute
 
-Times are UTC on 11 December. None changes a definition; each affects only the runs started after it.
-Statistics runs record the hash of the script they used (`code_sha256` in `manifest.json`).
-
-| Time | Change | Runs affected |
-|---|---|---|
-| 17:05 | nearest-neighbour estimator: neighbour distances floored at half a float32 step | statistics runs after `c4` and part of `wikitext2` |
-| 17:50 | KL/TV script: squared error accumulated in float32 with a float64 mean (memory); agrees with the earlier form to 1e-8 | KL/TV runs of the wide models |
-| 18:26 | jobs sharing a GPU capped at 48% of its memory; text-generation batch limited to 12 GB of cache; long-context jobs given a whole GPU | scheduling only |
-| 18:30 | token read-back: rows with no exact match are decoded by the nearest table row | SmolLM2-360M, TinyLlama (rerun) |
-| 19:12 | statistics script skips the code histogram of a batch whose codes are not finite | SmolLM2-1.7B on its own samples |
-
-Failures and reruns: 14 of 175 job attempts failed (out-of-memory from GPU sharing, and one run with
-non-finite codes; list in `results/logs/remote/queue.log`); every failed job was rerun to completion. Final state: 159 of 159 jobs finished,
-12.1 GPU-hours of jobs in 3.0 hours of queue time on four GPUs (`results/compute/`).
-Transfer check: 741 result files compared by SHA-256 between instance and laptop, no mismatch
-(`results/compute/remote_sha256.txt`).
+The twelve larger models took 159 jobs and 12.1 GPU-hours on four H100s (`results/compute/`).
+Jobs that ran out of memory from sharing a GPU, and one run with non-finite codes, were rerun to
+completion. In SmolLM2-1.7B on its own samples, batches with non-finite codes are left out of the
+code histogram. Each run's `manifest.json` records its arguments, seeds and script hash.

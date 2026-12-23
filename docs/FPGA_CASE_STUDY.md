@@ -7,7 +7,7 @@ file and line or key: `results/fpga/fpga_numbers.json` (also `fpga_table.csv`, `
 Evidence: **[R]** synthesis/implementation report; **[G]** software simulation (golden model:
 the bit-exact C++ model of the accelerator); **[F]** software simulation (fp32 PyTorch model,
 one component quantized, not bit-exact); **[A]** stated in the original accelerator README
-(`fpga/ORIGINAL_README.md`), not re-measured for the paper; **[E]** analytical estimate; **[S]** accelerator source code, exact.
+(`fpga/xem7310/README.md`), not re-measured for the paper; **[E]** analytical estimate; **[S]** accelerator source code, exact.
 **No hardware measurement**: no board was attached.
 
 ## 1. Stored formats
